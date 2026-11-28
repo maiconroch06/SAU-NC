@@ -1,4 +1,4 @@
-#include "../models/Patient.hpp"
+#include "../model/Patient.hpp"
 
 using namespace std;
 

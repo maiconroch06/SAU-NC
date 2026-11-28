@@ -1,9 +1,8 @@
-#ifndef __PATIENT_HPP
-#define __PATIENT_HPP
+#ifndef __PATIENT_HPP_
+#define __PATIENT_HPP_
 
 #include <iostream>
 #include <string>
-#include <vector>
 
 using namespace std;
 
