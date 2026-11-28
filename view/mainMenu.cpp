@@ -11,7 +11,7 @@ using namespace std;
 int mainMenu() {
       int option;
       /*
-      Inicializar todos os dados aqui
+      Inicializar todos os dados aqui inclusive os dados pré-cadastrados
       */
 
       do {
