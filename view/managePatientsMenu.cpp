@@ -4,7 +4,7 @@
 
 using namespace std;
 
-int managePatientsMenu() {
+void managePatientsMenu() {
       int option;
 
       do {
@@ -44,8 +44,6 @@ int managePatientsMenu() {
 
       } while (option != 0);
 
-      return 1;
-      
 }
 
 

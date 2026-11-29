@@ -4,7 +4,7 @@
 
 using namespace std;
 
-int onCallMenu() {
+void onCallMenu() {
       int option;
 
       do {
@@ -38,8 +38,6 @@ int onCallMenu() {
             }
 
       } while (option != 0);
-
-      return 1;
       
 }
 

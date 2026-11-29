@@ -20,10 +20,10 @@ class Patient {
     
         // =-=-=-=-=-= Construtores =-=-=-=-=
         Patient();                  // Construtor vazio
-        Patient(const int id, const string& name, const int age, const string& complaint, const int priority, const int arrival); // Contrutor inicializador
+        Patient(const string& name, const int age, const string& complaint, const int priority); // Construtor inicializador
 
         // =-=-=-=-= Outros Metodos =-=-=-=-=
-        void patientShow();
+        void show() const;
 
         // =-=-=-=-= Metodos Getters =-=-=-=-=
         int getId() const;

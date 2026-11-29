@@ -15,7 +15,7 @@ Patient::Patient() {
     this->arrival = 0;
 }
 
-Patient::Patient(const int id, const string& name, const int age, const string& complaint, const int priority, const int arrival) {
+Patient::Patient(const string& name, const int age, const string& complaint, const int priority) {
     Patient::globalCounter++;
     this->id = Patient::globalCounter;
     
@@ -23,12 +23,12 @@ Patient::Patient(const int id, const string& name, const int age, const string& 
     this->age = age;
     this->complaint = complaint;
     this->priority = priority;
-    this->arrival = arrival;
+    this->arrival = 0;  // O sistema vai preencher
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
-void patientShow() {
+void Patient::show() const {
     cout << "Chamada: "         << getId() << endl;
     cout << "Paciente: "        << getName() << endl;
     cout << "Idade: "           << getAge() << endl;

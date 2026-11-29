@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "view/mainMenu.cpp"
+#include "view/mainMenu.hpp"
 
 using namespace std;
 
