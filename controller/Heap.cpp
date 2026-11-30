@@ -96,7 +96,7 @@ void Heap::insert(const Patient& patient) {
     int id = patient.getId();
 
     if (contains(id)) {
-        throw std::runtime_error("Paciente ja esta no heap");
+        throw runtime_error("Paciente ja esta no heap");
     }
     if (id >= (int)position.size()) {
         position.resize(id + 1, -1);  // garante espaco para o id
@@ -110,7 +110,7 @@ void Heap::insert(const Patient& patient) {
 // Remove e devolve a raiz (maior precedencia)
 Patient Heap::removeTop() {
     if (isEmpty()) {
-        throw std::runtime_error("Heap vazio");
+        throw runtime_error("Heap vazio");
     }
     return removeAt(0);
 }
@@ -118,7 +118,7 @@ Patient Heap::removeTop() {
 // Mostra a raiz sem remover
 const Patient& Heap::peek() const {
     if (isEmpty()) {
-        throw std::runtime_error("Heap vazio");
+        throw runtime_error("Heap vazio");
     }
     return data[0];
 }
@@ -132,7 +132,7 @@ bool Heap::contains(int id) const {
 // Devolve o paciente de um id sem remover
 const Patient& Heap::get(int id) const {
     if (!contains(id)) {
-        throw std::runtime_error("Paciente nao esta no heap");
+        throw runtime_error("Paciente nao esta no heap");
     }
     return data[position[id]];
 }
@@ -140,7 +140,7 @@ const Patient& Heap::get(int id) const {
 // Remove um paciente qualquer pelo id
 Patient Heap::removeById(int id) {
     if (!contains(id)) {
-        throw std::runtime_error("Paciente nao esta no heap");
+        throw runtime_error("Paciente nao esta no heap");
     }
     return removeAt(position[id]);
 }
@@ -148,7 +148,7 @@ Patient Heap::removeById(int id) {
 // Troca a prioridade e reorganiza: mais grave sobe, menos grave desce
 void Heap::changePriority(int id, int newPriority) {
     if (!contains(id)) {
-        throw std::runtime_error("Paciente nao esta no heap");
+        throw runtime_error("Paciente nao esta no heap");
     }
 
     int i = position[id];             // posicao ja conhecida: sem busca linear

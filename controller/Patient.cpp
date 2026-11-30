@@ -27,9 +27,9 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
 void Patient::show() const {
-    cout << "  > Chamada: "         << getId()       << "       > Paciente: "        << getName() << endl;
+    cout << "  > Chamada: "         << getId()       << "       > Paciente: "        << getName()        << endl;
     cout << "  > Idade: "           << getAge()      << "         > Queixa: "          << getComplaint() << endl;
-    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << getArrival() << endl;
+    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << getArrival()       << endl;
     
     
     // cout << "  > Chamada: "         << getId() << endl;

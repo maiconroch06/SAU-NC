@@ -96,7 +96,7 @@ void mainMenu() {
                   break;
                   
                   case 3:
-                        onCallMenu(historicPatients);
+                        onCallMenu(historicPatients, currentTime);
                   break;
 
                   case 0:

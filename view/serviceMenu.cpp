@@ -86,7 +86,6 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         } while (priority < 1 || priority > 5);
 
                         try {
-                              TerminalUtils::clear();
                               
                               Patient newPatient(name, age, complaint, priority, currentTime);
                               priorityQueue.insert(newPatient);
@@ -111,6 +110,8 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               break;
                         }
                         
+                        
+
                         char choice;
                         do {      
                               cout << "\n Deseja realizar essa operacao? (S/n)" << endl;

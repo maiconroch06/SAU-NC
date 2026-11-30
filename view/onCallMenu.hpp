@@ -3,7 +3,7 @@
 
 #include "model/LinkedQueue.hpp"
 
-void onCallMenu(LinkedQueue& historicPatients);
+void onCallMenu(LinkedQueue& historicPatients, int& currentTime);
 
 #endif
 

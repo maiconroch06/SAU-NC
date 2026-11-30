@@ -6,13 +6,13 @@
 
 using namespace std;
 
-void onCallMenu(LinkedQueue& historicPatients) {
+void onCallMenu(LinkedQueue& historicPatients, int& currentTime) {
       int option;
 
       do {
             TerminalUtils::clear();
             cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
-            cout << "| [1] Avançar relogio                                |" << endl;
+            cout << "| [1] Avancar relogio                                |" << endl;
             cout << "| [2] Relatorio do plantao                           |" << endl;
             cout << "| [0] Voltar                                         |" << endl;
             cout << "==================== Menu Plantao ====================" << endl;
@@ -22,6 +22,9 @@ void onCallMenu(LinkedQueue& historicPatients) {
 
             switch (option) {
                   case 1:
+
+                        currentTime += 10;
+
                         
                   break;
                   
