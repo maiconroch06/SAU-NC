@@ -27,17 +27,26 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
 void Patient::show() const {
-    cout << "  > Chamada: "         << getId()       << "       > Paciente: "        << getName()        << endl;
+    cout << "  > Senha: "         << getId()       << "         > Paciente: "        << getName()        << endl;
     cout << "  > Idade: "           << getAge()      << "         > Queixa: "          << getComplaint() << endl;
     cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << getArrival()       << endl;
-    
-    
-    // cout << "  > Chamada: "         << getId() << endl;
+}
+
+void Patient::show(int currentTime) const {
+    cout << "  > Senha: "           << getId()       << "         > Paciente: "    << getName()                  << endl;
+    cout << "  > Idade: "           << getAge()      << "         > Queixa: "      << getComplaint()             << endl;
+    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << currentTime - getArrival() << endl;
+}
+
+    // cout << "  > Senha: "         << getId() << endl;
     // cout << "  > Paciente: "        << getName() << endl;
     // cout << "  > Idade: "           << getAge() << endl;
     // cout << "  > Queixa: "          << getComplaint() << endl;
     // cout << "  > Prioridade: "      << getPriority() << endl;
     // cout << "  > Tempo de Espera: " << getArrival() << endl;
+
+void Patient::showSummary() const {
+    cout << "  > Senha: " << getId() << "                   > Paciente: " << getName() << endl;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS GETTERS =-=-=-=-=-=-=-=-=-=-=-= */

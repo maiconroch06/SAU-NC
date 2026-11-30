@@ -1,6 +1,7 @@
 #include <iostream>
 #include <exception>
 #include <string>
+#include <cctype>
 
 #include "model/Heap.hpp"
 #include "model/LinkedQueue.hpp"
@@ -25,14 +26,22 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
             cout << " > Escolha uma opcao: ";
 
             cin >> option;
-            cin.ignore(1000, '\n'); // limpar o buffer do teclado (Enter que sobrou)
+
+            if (cin.fail()) {
+                  cin.clear();
+                  cin.ignore(1000, '\n');
+                  option = -1;
+            } else {
+                  cin.ignore(1000, '\n');
+            }
 
             switch (option) {
                   case 1: {
                         string name, complaint;
                         int age = 1, priority = 5;
                         
-                        cout << "\n================== DADOS DO PACIENTE =================" << endl;
+                        TerminalUtils::clear();
+                        cout << "================== DADOS DO PACIENTE =================" << endl;
                         cout << " - Nome: ";
                         getline(cin, name);
                         
@@ -86,15 +95,14 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         } while (priority < 1 || priority > 5);
 
                         try {
-                              
                               Patient newPatient(name, age, complaint, priority, currentTime);
                               priorityQueue.insert(newPatient);
                               actions.push({ActionType::ARRIVAL, newPatient});
                               
-                              cout << "----------- Paciente Registrado com Sucesso ----------" << endl;
-                              cout << " # Senha: " << newPatient.getId() << endl;
-                              cout << " # Paciente: " << newPatient.getName() << endl;
-                              cout << "------------------------------------------------------" << endl;
+                              TerminalUtils::clear();
+                              cout << "=========== Paciente Registrado com Sucesso ==========" << endl;
+                              newPatient.show();
+                              cout << "======================================================";
 
                         } catch (const exception& e) {
                               cout << " Erro: " << e.what() << endl;
@@ -110,21 +118,27 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               break;
                         }
                         
-                        
+                        Patient patient = priorityQueue.peek();
+                        cout << "================== Proximo Paciente ==================" << endl;
+                        patient.show();
+                        cout << "======================================================" << endl;
+                        cout << " - Tempo de espera: " << (currentTime - patient.getArrival()) << " min" << endl;
 
                         char choice;
                         do {      
-                              cout << "\n Deseja realizar essa operacao? (S/n)" << endl;
+                              cout << "\n Deseja prosseguir com esta operacao? (S/n): ";
                               cin >> choice;
-                        } while (choice != 'S' && choice != 'n');
+                              cin.ignore(1000, '\n');
+                              choice = toupper(choice);
+                        } while (choice != 'S' && choice != 'N');
 
                         if (choice == 'S') {
-                              Patient patient = priorityQueue.removeTop();
-                              patient.show();
+                              patient = priorityQueue.removeTop();
                               historicPatients.enqueue(patient);
+                              TerminalUtils::clear();
+                              cout << " # Paciente chamado para atendimento!" << endl;
+                              TerminalUtils::pause();
                         }
-                        TerminalUtils::pause();
-
                         break;
                   }
                         
@@ -134,8 +148,11 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               TerminalUtils::pause();
                               break;
                         }
-
+                        
+                        TerminalUtils::clear();
+                        cout << "=================== PROXIMO PACIENTE ===================" << endl;
                         priorityQueue.peek().show();
+                        cout << "========================================================";
                         TerminalUtils::pause();
 
                   break;
@@ -148,15 +165,17 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         }
 
                         Heap copy = priorityQueue;
+                        int quantityPacients = copy.size();
                         int i = 1;
 
                         TerminalUtils::clear();
-                        cout << "\n================= FILA DE ESPERA (" << copy.size() << ") ================" << endl;
+                        cout << "\n=================== FILA DE ESPERA ===================";
                         while (!copy.isEmpty()) {
-                              cout << " [ " << i++ << " da fila ]" << endl;
-                              copy.removeTop().show();
-                              cout << "------------------------------------------------------" << endl;
+                              cout << "\n [ " << i++ << " da fila ]" << endl;
+                              copy.removeTop().show(currentTime);
+                              cout << "------------------------------------------------------";
                         }
+                        cout << "\n - Total de Pacientes na Fila: " << quantityPacients << endl;
                         TerminalUtils::pause();
                         break;
                   }

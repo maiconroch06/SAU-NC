@@ -24,6 +24,8 @@ class Patient {
 
         // =-=-=-=-= Outros Metodos =-=-=-=-=
         void show() const;
+        void show(int currentTime) const;
+        void showSummary() const;
 
         // =-=-=-=-= Metodos Getters =-=-=-=-=
         int getId() const;
