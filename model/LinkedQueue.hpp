@@ -1,27 +1,3 @@
-/*
-#include "LinkedStack.hpp"
-
-struct NodeQueue {
-    Patient data;
-    NodeQueue* next;
-    LinkedStack orderChanges;     // pilha de alterações de um pedido
-};
-
-class LinkedQueue {
-    private:
-        NodeQueue* head;
-        NodeQueue* tail;
-        LinkedStack counterPatients;      // pilha de alterações de um pedido
-    public:     
-        NodeQueue* search(int id);
-        void undoPatient(int id);
-        void showPatients() const;          // exibe todos os pedidos da lista
-        void removePatient(int id);      // remover pedido
-
-*/
-
-
-
 //Função: Histórico de pacientes atendidos, preservando a ordem de chamada.
 // A pilha vai ficar aqui? Qual e aonde?
 

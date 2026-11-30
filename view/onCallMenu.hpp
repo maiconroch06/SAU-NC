@@ -1,7 +1,9 @@
 #ifndef _ON_CALL_MENU_
 #define _ON_CALL_MENU_
 
-void onCallMenu();
+#include "model/LinkedQueue.hpp"
+
+void onCallMenu(LinkedQueue& historicPatients);
 
 #endif
 

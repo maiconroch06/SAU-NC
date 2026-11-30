@@ -5,7 +5,7 @@
 #include "model/LinkedQueue.hpp"
 #include "model/LinkedStack.hpp"
 
-void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients);
+void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients, int currentTime);
 
 #endif
 

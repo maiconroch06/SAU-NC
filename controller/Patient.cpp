@@ -13,7 +13,7 @@ Patient::Patient() {
     this->arrival = 0;
 }
 
-Patient::Patient(const string& name, const int age, const string& complaint, const int priority) {
+Patient::Patient(const string& name, const int age, const string& complaint, const int priority, const int currentTime) {
     Patient::globalCounter++;
     this->id = Patient::globalCounter;
     
@@ -21,18 +21,23 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
     this->age = age;
     this->complaint = complaint;
     this->priority = priority;
-    this->arrival = 0;  // O sistema vai preencher
+    this->arrival = currentTime;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
 void Patient::show() const {
-    cout << "Chamada: "         << getId() << endl;
-    cout << "Paciente: "        << getName() << endl;
-    cout << "Idade: "           << getAge() << endl;
-    cout << "Queixa: "          << getComplaint() << endl;
-    cout << "Prioridade: "      << getPriority() << endl;
-    cout << "Tempo de Espera: " << getArrival() << endl;
+    cout << "  > Chamada: "         << getId()       << "       > Paciente: "        << getName() << endl;
+    cout << "  > Idade: "           << getAge()      << "         > Queixa: "          << getComplaint() << endl;
+    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << getArrival() << endl;
+    
+    
+    // cout << "  > Chamada: "         << getId() << endl;
+    // cout << "  > Paciente: "        << getName() << endl;
+    // cout << "  > Idade: "           << getAge() << endl;
+    // cout << "  > Queixa: "          << getComplaint() << endl;
+    // cout << "  > Prioridade: "      << getPriority() << endl;
+    // cout << "  > Tempo de Espera: " << getArrival() << endl;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS GETTERS =-=-=-=-=-=-=-=-=-=-=-= */

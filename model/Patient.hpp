@@ -20,7 +20,7 @@ class Patient {
     
         // =-=-=-=-=-= Construtores =-=-=-=-=
         Patient();                  // Construtor vazio
-        Patient(const string& name, const int age, const string& complaint, const int priority); // Construtor inicializador
+        Patient(const string& name, const int age, const string& complaint, const int priority, const int currentTime); // Construtor inicializador
 
         // =-=-=-=-= Outros Metodos =-=-=-=-=
         void show() const;

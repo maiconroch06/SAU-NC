@@ -10,7 +10,7 @@
 
 using namespace std;
 
-void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients) {
+void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients, int currentTime) {
       int option;
 
       do {
@@ -88,7 +88,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         try {
                               TerminalUtils::clear();
                               
-                              Patient newPatient(name, age, complaint, priority);
+                              Patient newPatient(name, age, complaint, priority, currentTime);
                               priorityQueue.insert(newPatient);
                               actions.push({ActionType::ARRIVAL, newPatient});
                               
@@ -149,11 +149,12 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         Heap copy = priorityQueue;
                         int i = 1;
 
-                        cout << "================ FILA DE ESPERA (" << copy.size() << ") ================" << endl;
+                        TerminalUtils::clear();
+                        cout << "\n================= FILA DE ESPERA (" << copy.size() << ") ================" << endl;
                         while (!copy.isEmpty()) {
-                              cout << "\n [ " << i++ << "o da fila ]" << endl;
+                              cout << " [ " << i++ << " da fila ]" << endl;
                               copy.removeTop().show();
-                              cout << "----------------------------------------------------" << endl;
+                              cout << "------------------------------------------------------" << endl;
                         }
                         TerminalUtils::pause();
                         break;
