@@ -1,4 +1,4 @@
-#include "../models/LinkedStack.hpp"
+#include "../model/LinkedStack.hpp"
 
 using namespace std;
 
@@ -15,7 +15,7 @@ LinkedStack::LinkedStack(const LinkedStack& originStack) {
 
         while (currentOther != nullptr) {
             NodeStack* newNode = new NodeStack();
-            newNode->data = currentOther->data;
+            newNode->action = currentOther->action;
             newNode->next = nullptr;
 
             if (top == nullptr) {
@@ -29,27 +29,24 @@ LinkedStack::LinkedStack(const LinkedStack& originStack) {
     }
 }
 
-// Operador de Atribuição (usado para backups - Add + Remove -> Items)
 LinkedStack& LinkedStack::operator=(const LinkedStack& originStack) {
     if (this == &originStack) {
         return *this;
     }
 
-    // 1. Limpa os nós existentes da pilha atual
     while (top != nullptr) {
         NodeStack* nextNode = top->next;
         delete top;
         top = nextNode;
     }
 
-    // 2. Copia profundamente os nós da pilha de origem
     if (originStack.top != nullptr) {
         NodeStack* currentOther = originStack.top;
         NodeStack* lastInserted = nullptr;
 
         while (currentOther != nullptr) {
             NodeStack* newNode = new NodeStack();
-            newNode->data = currentOther->data;
+            newNode->action = currentOther->action;
             newNode->next = nullptr;
 
             if (top == nullptr) {
@@ -66,62 +63,51 @@ LinkedStack& LinkedStack::operator=(const LinkedStack& originStack) {
 }
 
 LinkedStack::~LinkedStack() {
-    while (top != nullptr) {
-        NodeStack* nextNode = top->next;
-        delete top;
-        top = nextNode;
+    while (!isEmpty()) {
+        pop();
     }
 }
 
-void LinkedStack::push(const Order& order) {
+void LinkedStack::push(const Action& action) {
     NodeStack* newNode = new NodeStack();
-    
-    // Prepara o Nó
-    newNode->data = order;
+    newNode->action = action;
     newNode->next = top;
-    
     top = newNode;
 }
 
-Order LinkedStack::pop() {
+Action LinkedStack::pop() {
     if (isEmpty()) {
         cerr << " # Erro: Pilha vazia!" << endl;
-        return Order();
+        return {ActionType::ARRIVAL, Patient()};
     }
 
-    // Pega Nó e Pedido
     NodeStack* nodeRemove = top;
-    Order orderRemove = nodeRemove->data;
-    
-    // Desreferencia o nó topo, que será removido, para o proximo nó topo
+    Action actionRemove = nodeRemove->action;
     top = top->next;
-    
-    // Libera memoria do nó do antigo topo 
     delete nodeRemove;
 
-    // retorna pedido
-    return orderRemove;
+    return actionRemove;
 }
 
-Order LinkedStack::peek() const {
+Action LinkedStack::peek() const {
     if (isEmpty()) {
         cerr << " # Erro: Pilha vazia!" << endl;
-        return Order();
+        return {ActionType::ARRIVAL, Patient()};
     }
 
-    return top->data;
+    return top->action;
 }
 
 bool LinkedStack::isEmpty() const {
     return top == nullptr;
 }
 
-void LinkedStack::showCounterOrders() const {
+void LinkedStack::showCounterPatients() const {
     NodeStack* current = top;
 
     while (current != nullptr) {
-        cout << "    Numero: " << current->data.getNumber() << endl;
-        cout << "      Clinte: " << current->data.getClient() << endl;
+        cout << "    Senha: " << current->action.patient.getId() << endl;
+        cout << "      Paciente: " << current->action.patient.getName() << endl;
         if (current->next != nullptr) cout << "------------------------------------------------" << endl;
         current = current->next;
     }

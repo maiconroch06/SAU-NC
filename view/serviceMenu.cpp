@@ -3,12 +3,14 @@
 #include <string>
 
 #include "model/Heap.hpp"
+#include "model/LinkedQueue.hpp"
+#include "model/LinkedStack.hpp"
 #include "model/Patient.hpp"
 #include "utils/TerminalUtils.hpp"
 
 using namespace std;
 
-void serviceMenu(Heap& heap) {
+void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients) {
       int option;
 
       do {
@@ -86,13 +88,14 @@ void serviceMenu(Heap& heap) {
                         try {
                               TerminalUtils::clear();
                               
-                              Patient patient(name, age, complaint, priority);
-                              // Aqui o Paciente é adicionado na Heap
+                              Patient newPatient(name, age, complaint, priority);
+                              priorityQueue.insert(newPatient);
+                              actions.push({ActionType::ARRIVAL, newPatient});
+                              
                               cout << "----------- Paciente Registrado com Sucesso ----------" << endl;
-                              cout << " # Senha: " << patient.getId() << endl;
-                              cout << " # Paciente: " << patient.getName() << endl;
+                              cout << " # Senha: " << newPatient.getId() << endl;
+                              cout << " # Paciente: " << newPatient.getName() << endl;
                               cout << "------------------------------------------------------" << endl;
-                              heap.insert(patient);
 
                         } catch (const exception& e) {
                               cout << " Erro: " << e.what() << endl;
@@ -102,20 +105,22 @@ void serviceMenu(Heap& heap) {
                   }
                   
                   case 2: {
-                        char choice;
-                        if (heap.isEmpty()) {
+                        if (priorityQueue.isEmpty()) {
                               cout << "Lista vazia" << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
                         
+                        char choice;
                         do {      
-                              cout << " Tem certeza que quer realizasar essa operacao? (S/n)" << endl;
+                              cout << "\n Deseja realizar essa operacao? (S/n)" << endl;
                               cin >> choice;
                         } while (choice != 'S' && choice != 'n');
 
                         if (choice == 'S') {
-                              heap.removeTop().show();
+                              Patient patient = priorityQueue.removeTop();
+                              patient.show();
+                              historicPatients.enqueue(patient);
                         }
                         TerminalUtils::pause();
 
@@ -123,25 +128,25 @@ void serviceMenu(Heap& heap) {
                   }
                         
                   case 3:
-                        if (heap.isEmpty()) {
+                        if (priorityQueue.isEmpty()) {
                               cout << "Lista vazia" << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
 
-                        heap.peek().show();
+                        priorityQueue.peek().show();
                         TerminalUtils::pause();
 
                   break;
 
                   case 4: {
-                        if (heap.isEmpty()) {
+                        if (priorityQueue.isEmpty()) {
                               cout << "Lista vazia" << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
 
-                        Heap copy = heap;
+                        Heap copy = priorityQueue;
                         int i = 1;
 
                         cout << "================ FILA DE ESPERA (" << copy.size() << ") ================" << endl;

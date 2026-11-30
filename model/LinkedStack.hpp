@@ -1,34 +1,40 @@
-/*
-Função: Registro de ações reversíveis para o recurso "desfazer"
-*/
-
-#ifndef _LINKED_STACK_HPP
-#define _LINKED_STACK_HPP
+#ifndef LINKEDSTACK_HPP
+#define LINKEDSTACK_HPP
 
 #include <iostream>
-#include "Order.hpp"
+#include "Patient.hpp"
+
+enum class ActionType {
+    ARRIVAL,      // Registrar chegada
+    RECLASSIFY,   // Reclassificar paciente
+    DROPOUT       // Registrar desistência
+};
+
+struct Action {
+    ActionType type;
+    Patient patient;
+};
 
 struct NodeStack {
-    Order data;
+    Action action;
     NodeStack* next;
 };
 
 class LinkedStack {
-    private:
-        NodeStack* top;
-    public:
-        LinkedStack();                                     // Construtor vazio 
-        LinkedStack(const LinkedStack& originStack);       // Construtor copia
-        LinkedStack& operator=(const LinkedStack& originStack);
-        ~LinkedStack();                                    // Destrutor
-        
-        void push(const Order& order);  // Adicionar ação na pilha
-        Order pop();                    // Remover ação na pilha
+private:
+    NodeStack* top;
 
-        Order peek() const;             // Retorna o pedido do topo
-        bool isEmpty() const;           // Verificar se a pilha está vaz
+public:
+    LinkedStack();
+    LinkedStack(const LinkedStack& originStack);
+    LinkedStack& operator=(const LinkedStack& originStack);
+    ~LinkedStack();
 
-        void showCounterOrders() const;
+    void push(const Action& action);
+    Action pop();
+    Action peek() const;
+    bool isEmpty() const;
+    void showCounterPatients() const;
 };
 
 #endif

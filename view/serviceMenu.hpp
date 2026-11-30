@@ -2,8 +2,10 @@
 #define _SERVICE_MENU_
 
 #include "model/Heap.hpp"
+#include "model/LinkedQueue.hpp"
+#include "model/LinkedStack.hpp"
 
-void serviceMenu(Heap& heap);
+void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& historicPatients);
 
 #endif
 

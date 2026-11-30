@@ -1,7 +1,9 @@
 #ifndef _MANAGE_PATIENTS_MENU_
 #define _MANAGE_PATIENTS_MENU_
 
-void managePatientsMenu();
+#include "model/Heap.hpp"
+
+void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedList& dropoutsList);
 
 #endif
 

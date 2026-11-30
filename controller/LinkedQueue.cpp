@@ -1,6 +1,6 @@
-#include "../models/LinkedStack.hpp"
-#include "../models/LinkedQueue.hpp"
-#include "../models/DoublyLinkedList.hpp"
+#include "../model/LinkedStack.hpp"
+#include "../model/LinkedQueue.hpp"
+#include "../model/DoublyLinkedList.hpp"
 #include "../utils/TerminalUtils.hpp"
 
 using namespace std;
@@ -9,44 +9,36 @@ using namespace std;
 LinkedQueue::LinkedQueue() {
     head = nullptr;
     tail = nullptr;
-    quantatyOrders = 0;
-    counterOrders = LinkedStack();
+    quantity = 0;
+    //counterPatients = LinkedStack();
 }
 
 // Destrutor
 LinkedQueue::~LinkedQueue() {
-    while (head != nullptr) {
-        NodeQueue* nextNode = head->next;
-        delete head;
-        head = nextNode;
+    while (!isEmpty()) {
+        dequeue();
     }
 }
 
 // insere um novo elemento no final da fila
-void LinkedQueue::enqueue(Order& order) {
+void LinkedQueue::enqueue(const Patient& patient) {
     NodeQueue* newNode = new NodeQueue();
 
-    // int number = getQuantatyOrders() + 1;
-    // order.setNumber(number);
-
-    setQuantatyOrders(getQuantatyOrders() + 1);
-
-    newNode->data = order;
+    newNode->patient = patient;
     newNode->next = nullptr;
 
     if (isEmpty()) {
         head = newNode;
-        tail = newNode;
     } else {
         tail->next = newNode;
-        tail = newNode;
     }
+    tail = newNode;
+    quantity++;
 }
 
 // remove o primeiro elemento da fila
 void LinkedQueue::dequeue() {
     if (this->isEmpty()) {
-        //cerr << "\n # Erro: Fila vazia!" << endl;
         return;
     }
 
@@ -58,17 +50,46 @@ void LinkedQueue::dequeue() {
     }
 
     delete auxPtr;
-    quantatyOrders--;
+    quantity--;
 }
 
-NodeQueue* LinkedQueue::search(int number) {
+// verifica se a fila está vazia
+bool LinkedQueue::isEmpty() const {
+    return head == nullptr;
+}
+
+// quantidade de pacientes na fila
+int LinkedQueue::size() const {
+    return quantity;
+}
+
+// permite percorrer a fila sem remover ninguem
+NodeQueue* LinkedQueue::getHead() const {
+    return head;
+}
+
+// exibe os pacientes na ordem em que foram chamados
+void LinkedQueue::showPatients() const {
+    NodeQueue* current = head;
+
+    while (current != nullptr) {
+        cout << "    Senha: " << current->patient.getId() << endl;
+        cout << "      Paciente: " << current->patient.getName() << endl;
+        if (current->next != nullptr) cout << "------------------------------------------------" << endl;
+        current = current->next;
+    }
+}
+
+
+/*
+NodeQueue* LinkedQueue::search(int id) {
     if (this->isEmpty()) {
         //cerr << " # Erro: Pedido não encontrado!" << endl;
         return nullptr;
     }
 
     NodeQueue* node = head;
-    while (node != nullptr && node->data.getNumber() != number) {
+    while (node != nullptr && node->patient.getId() != id) {
         node = node->next;
     }
 
@@ -77,34 +98,18 @@ NodeQueue* LinkedQueue::search(int number) {
         return nullptr;
     }
 
-    //node->data.showOrder();
+    //node->patient.showPatient();
     return node;
 }
-
-// verifica se a fila está vazia
-bool LinkedQueue::isEmpty() const {
-    return (head == nullptr);
-}
-
-// retorna o valor do primeiro elemento da fila sem removê-lo
-int LinkedQueue::peek() const {
-    if (isEmpty()) {
-        //cerr << "\n # Erro: Fila vazia!" << endl;
-        return -1;
-    }
-    head->data.showOrder();
-    return 0;
-}
-
 // Desfazer uma alteração do pedido
-void LinkedQueue::undoOrder(int numberOrder) {
+void LinkedQueue::undoPatient(int idPatient) {
     if (this->isEmpty()) {
         //cerr << " # Lista Vazia! #" << endl;
         return;
     }
 
     // Busca o nó na fila
-    NodeQueue* node = this->search(numberOrder);
+    NodeQueue* node = this->search(idPatient);
 
     // Validação de ponteiro nulo
     if (node == nullptr) {
@@ -113,38 +118,20 @@ void LinkedQueue::undoOrder(int numberOrder) {
     }
 
     // Verifica se 
-    if (node->orderChanges.isEmpty()) {
+    if (node->patientChanges.isEmpty()) {
         //cerr << " Operacao cancelada! Nenhuma alteracao do pedido encontrada.";
         return;
     }
 
-    node->data = node->orderChanges.pop();
+    node->patient = node->patientChanges.pop();
     cout << "\n> Ultima alteracao desfeita com sucesso!" << endl;
     TerminalUtils::pause();
 }
 
 
-// exibe todos os pedidos da lista, porém, mostra apenas o número do pedido e o nome do cliente
-void LinkedQueue::showOrders() const {
-    NodeQueue* current = head;
 
-    while (current != nullptr) {
-        cout << "    Numero: " << current->data.getNumber() << endl;
-        cout << "      Clinte: " << current->data.getClient() << endl;
-        if (current->next != nullptr) cout << "------------------------------------------------" << endl;
-        current = current->next;
-    }
-}
 
-int LinkedQueue::getQuantatyOrders() const {
-    return quantatyOrders;
-}
-
-void LinkedQueue::setQuantatyOrders(int quantatyOrders) {
-    this->quantatyOrders = quantatyOrders;
-}
-
-void LinkedQueue::removeOrder(int index) {
+void LinkedQueue::removePatient(int index) {
     if (isEmpty()) {
         //cerr << "\n # Erro: Fila vazia!" << endl;
         return;
@@ -153,7 +140,7 @@ void LinkedQueue::removeOrder(int index) {
     NodeQueue* current = head;
     NodeQueue* previous = nullptr;
 
-    while (current != nullptr && current->data.getNumber() != index) {
+    while (current != nullptr && current->patient.getId() != index) {
         previous = current;
         current = current->next;
     }
@@ -176,7 +163,9 @@ void LinkedQueue::removeOrder(int index) {
     }
 
     delete current;
-    quantatyOrders--;
     cout << "\n Pedido removido com sucesso!" << endl;
     TerminalUtils::pause();
 }
+
+
+*/

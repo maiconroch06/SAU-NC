@@ -1,4 +1,4 @@
-#include "../models/DoublyLinkedList.hpp"
+#include "../model/DoublyLinkedList.hpp"
 #include "../utils/TerminalUtils.hpp"
 
 using namespace std;
@@ -19,11 +19,11 @@ DoublyLinkedList::~DoublyLinkedList() {
 }
 
 // insere um novo pedido inserido no início
-void DoublyLinkedList::insert(Order& order) {
+void DoublyLinkedList::insert(Patient& patient) {
     NodeList* newNode = new NodeList();
     
     // Prepara o Nó
-    newNode->data = order;
+    newNode->data = patient;
     newNode->next = head;
     newNode->previous = nullptr;
     
@@ -37,9 +37,9 @@ void DoublyLinkedList::insert(Order& order) {
 }
 
 // insere um pedido no final da lista
-void DoublyLinkedList::insertEnd(Order& order) {
+void DoublyLinkedList::insertEnd(Patient& patient) {
     NodeList* newNode = new NodeList();
-    newNode->data = order;
+    newNode->data = patient;
     newNode->next = nullptr;
 
     if (isEmpty()) {
@@ -54,10 +54,10 @@ void DoublyLinkedList::insertEnd(Order& order) {
 }
 
 // insere um pedido em uma posição específica da lista
-void DoublyLinkedList::insertIndex(Order& order, int index) {
+void DoublyLinkedList::insertId(Patient& patient, int id) {
     // Caso a posição seja no inicio
-    if (index == 0) {
-        insert(order);
+    if (id == 0) {
+        insert(patient);
         return;
     }
 
@@ -69,19 +69,19 @@ void DoublyLinkedList::insertIndex(Order& order, int index) {
     NodeList* current = head;
     
     // Vai percorrer até encontrar a possição de mudança
-    for (int currentCount = 0; current != nullptr && currentCount < index; currentCount++) {
+    for (int currentCount = 0; current != nullptr && currentCount < id; currentCount++) {
         current = current->next;
     }
 
     // Se o current for nulo, significa que o indice não foi encontrado
     if (current == nullptr) {
-        insertEnd(order); // Inserir no fim caso o índice passe do tamanho
+        insertEnd(patient); // Inserir no fim caso o índice passe do tamanho
         return;
     }
 
     // Inserir no meio
     NodeList* newNode = new NodeList();
-    newNode->data = order;
+    newNode->data = patient;
     newNode->next = current;
     newNode->previous = current->previous;
 
@@ -95,7 +95,7 @@ void DoublyLinkedList::insertIndex(Order& order, int index) {
 }
 
 // remove um pedido pelo número do pedido
-int DoublyLinkedList::removeOrder(int number) {
+int DoublyLinkedList::removePatient(int id) {
     if (this->isEmpty()) {
         cerr << "\n # Erro: Lista vazia!" << endl;
         return -1;
@@ -105,7 +105,7 @@ int DoublyLinkedList::removeOrder(int number) {
 
     // Procura o pedido pelo número
     while (current != nullptr &&
-           current->data.getNumber() != number) {
+           current->data.getId() != id) {
         current = current->next;
     }
 
@@ -142,7 +142,7 @@ int DoublyLinkedList::removeOrder(int number) {
 
 
 // busca um pedido pelo número do pedido
-NodeList* DoublyLinkedList::search(int number) const {
+NodeList* DoublyLinkedList::search(int id) const {
     if (isEmpty()) {
         cerr << "\n|          # Lista vazia!                       |" << endl;
         return nullptr;
@@ -150,8 +150,8 @@ NodeList* DoublyLinkedList::search(int number) const {
 
     NodeList* current = head;
     while (current != nullptr) {
-        if (current->data.getNumber() == number) {
-            current->data.showOrder();
+        if (current->data.getId() == id) {
+            current->data.show();
             return current;
         }
         current = current->next;
@@ -166,14 +166,14 @@ bool DoublyLinkedList::isEmpty() const {
 }
 
 // exibe o proximo pedido
-int DoublyLinkedList::nextOrder(int index) const {
+int DoublyLinkedList::nextPatient(int id) const {
     if (isEmpty()) {
         cerr << "\n # Erro: Lista vazia!" << endl;
         return -1;
     }
 
     NodeList* current = head;
-    while (current != nullptr && current->data.getNumber() != index) {
+    while (current != nullptr && current->data.getId() != id) {
         current = current->next;
     }
     
@@ -183,21 +183,21 @@ int DoublyLinkedList::nextOrder(int index) const {
     }
 
     if (current->next == nullptr) {
-        return head->data.getNumber();
+        return head->data.getId();
     }
 
-    return current->next->data.getNumber();
+    return current->next->data.getId();
 }
 
 // exibe o pedido anterior
-int DoublyLinkedList::previousOrder(int index) const {
+int DoublyLinkedList::previousPatient(int id) const {
     if (isEmpty()) {
         cerr << "\n # Erro: Lista vazia!" << endl;
         return -1;
     }
 
     NodeList* current = head;
-    while (current != nullptr && current->data.getNumber() != index) {
+    while (current != nullptr && current->data.getId() != id) {
         current = current->next;
     }
     
@@ -207,8 +207,8 @@ int DoublyLinkedList::previousOrder(int index) const {
     }
 
     if (current->previous == nullptr) {
-        return tail->data.getNumber();
+        return tail->data.getId();
     }
 
-    return current->previous->data.getNumber();
+    return current->previous->data.getId();
 }

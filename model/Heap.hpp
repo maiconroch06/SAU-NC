@@ -6,13 +6,14 @@
 
 #include <vector>
 
-#include "model/Patient.hpp"
+#include "Patient.hpp"
 
 using namespace std;
 
 class Heap {
     private:
         vector<Patient> data;   // armazenamento do heap
+        vector<int> position;   // position[id] = indice do paciente em "data" (-1 se nao esta no heap)
 
         // Indices de pai e filhos
         int parent(int i) const;
@@ -22,22 +23,21 @@ class Heap {
         // Criterio de comparacao: true se "a" deve ser chamado antes de "b"
         bool hasPrecedence(const Patient& a, const Patient& b) const;
 
-        int indexOf(int id) const;                       // procura o indice do paciente pelo id (-1 se nao achar)
-        void swapNodes(int i, int j);                    // troca dois nos
+        void swapNodes(int i, int j);                    // troca dois nos e atualiza position
         void siftUp(int i);                              // sobe enquanto tiver precedencia sobre o pai
         void siftDown(int i);                            // desce enquanto algum filho tiver precedencia sobre ele
         Patient removeAt(int i);                         // remove o no do indice i
 
     public:
-        void insert(const Patient& patient);
-        Patient removeTop();
-        const Patient& peek() const;
-        bool contains(int id) const;
-        const Patient& get(int id) const;
-        Patient removeById(int id);
-        void changePriority(int id, int newPriority);
-        int size() const;
-        bool isEmpty() const;
+        void insert(const Patient& patient);             // O(log n)
+        Patient removeTop();                             // O(log n)
+        const Patient& peek() const;                     // O(1)
+        bool contains(int id) const;                     // O(1)
+        const Patient& get(int id) const;                // O(1)
+        Patient removeById(int id);                      // O(log n)
+        void changePriority(int id, int newPriority);    // O(log n)
+        int size() const;                                // O(1)
+        bool isEmpty() const;                            // O(1)
 };
 
 #endif

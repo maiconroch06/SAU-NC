@@ -1,18 +1,8 @@
 /*
-Função: Histórico  de  pacientes  atendidos, preservando a ordem de chamada.
-*/
-
-#ifndef _KITCHEN_LINKED_QUEUE_
-#define _KITCHEN_LINKED_QUEUE_
-
-#include <iostream>
-#include <limits>
-#include "Order.hpp"
 #include "LinkedStack.hpp"
-#include "DoublyLinkedList.hpp"
 
 struct NodeQueue {
-    Order data;
+    Patient data;
     NodeQueue* next;
     LinkedStack orderChanges;     // pilha de alterações de um pedido
 };
@@ -21,34 +11,49 @@ class LinkedQueue {
     private:
         NodeQueue* head;
         NodeQueue* tail;
-        int quantatyOrders;             // contador de pedidos na fila
-        
-        LinkedStack counterOrders;      // pilha de alterações de um pedido
+        LinkedStack counterPatients;      // pilha de alterações de um pedido
+    public:     
+        NodeQueue* search(int id);
+        void undoPatient(int id);
+        void showPatients() const;          // exibe todos os pedidos da lista
+        void removePatient(int id);      // remover pedido
+
+*/
+
+
+
+//Função: Histórico de pacientes atendidos, preservando a ordem de chamada.
+// A pilha vai ficar aqui? Qual e aonde?
+
+#ifndef _LINKED_QUEUE_
+#define _LINKED_QUEUE_
+
+#include <iostream>
+#include "Patient.hpp"
+
+struct NodeQueue {
+    Patient patient;
+    NodeQueue* next;
+};
+
+class LinkedQueue {
+    private:
+        NodeQueue* head;
+        NodeQueue* tail;
+        int quantity;                         // quantidade de pacientes na fila
 
     public:
         LinkedQueue();
         ~LinkedQueue();
-      
-        void enqueue(Order& order);       // insere um novo elemento no final da fila
-        void dequeue();                   // remove o primeiro elemento da fila
 
-        NodeQueue* search(int number);
+        void enqueue(const Patient& patient); // insere um novo paciente no final da fila
+        void dequeue();                       // remove o primeiro paciente da fila
 
-        bool isEmpty() const;             // verifica se a fila está vazia
-        int peek() const;                 // retorna o valor do primeiro elemento da fila sem removê-lo
+        bool isEmpty() const;                 // verifica se a fila está vazia
+        int size() const;                     // quantidade de pacientes na fila
 
-        void undoOrder(int numberOrder);
-        
-        void showOrders() const;          // exibe todos os pedidos da lista
-        void removeOrder(int index);      // remover pedido
-
-        int getQuantatyOrders() const;
-        void setQuantatyOrders(int quantatyOrders);
-
-        void carrinho(const vector<int>& quantatyItems);
-
-        void prepareOrder(DoublyLinkedList& historicList);
-
+        NodeQueue* getHead() const;           // permite percorrer a fila sem remover (relatório)
+        void showPatients() const;            // exibe os pacientes na ordem de chamada
 };
 
 #endif

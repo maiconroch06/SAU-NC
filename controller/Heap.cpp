@@ -1,4 +1,4 @@
-#include "model/Heap.hpp"
+#include "../model/Heap.hpp"
 
 #include <stdexcept>
 
@@ -31,21 +31,14 @@ bool Heap::hasPrecedence(const Patient& a, const Patient& b) const {
     return a.getId() < b.getId();
 }
 
-// Busca linear: percorre o vetor ate achar o id
-int Heap::indexOf(int id) const {
-    for (int i = 0; i < size(); i++) {
-        if (data[i].getId() == id) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-// Troca dois nos do vetor
+// Troca dois nos do vetor e atualiza o vetor position
 void Heap::swapNodes(int i, int j) {
     Patient temp = data[i];
     data[i] = data[j];
     data[j] = temp;
+
+    position[data[i].getId()] = i;
+    position[data[j].getId()] = j;
 }
 
 // Sobe o no enquanto ele tiver precedencia sobre o pai
@@ -87,6 +80,7 @@ Patient Heap::removeAt(int i) {
     swapNodes(i, last);
     Patient removed = data[last];
     data.pop_back();
+    position[removed.getId()] = -1;   // o paciente nao esta mais no heap
 
     if (i < last) {                   // o elemento que veio do fim pode precisar
         siftUp(i);                    // subir...
@@ -98,9 +92,18 @@ Patient Heap::removeAt(int i) {
 // ======================= PUBLICOS =======================
 
 // Coloca no fim do vetor e sobe ate a posicao correta
-// (o id e gerado pelo sistema e nunca se repete, entao nao ha checagem de duplicado)
 void Heap::insert(const Patient& patient) {
+    int id = patient.getId();
+
+    if (contains(id)) {
+        throw std::runtime_error("Paciente ja esta no heap");
+    }
+    if (id >= (int)position.size()) {
+        position.resize(id + 1, -1);  // garante espaco para o id
+    }
+
     data.push_back(patient);
+    position[id] = size() - 1;
     siftUp(size() - 1);
 }
 
@@ -120,36 +123,35 @@ const Patient& Heap::peek() const {
     return data[0];
 }
 
-// Verifica se o id esta no heap
+// Verifica se o id esta no heap, usando o vetor position
 bool Heap::contains(int id) const {
-    return indexOf(id) != -1;
+    if (id < 0 || id >= (int)position.size()) return false;   // id fora do vetor
+    return position[id] != -1;                                // -1 = nao esta no heap
 }
 
 // Devolve o paciente de um id sem remover
 const Patient& Heap::get(int id) const {
-    int i = indexOf(id);
-    if (i == -1) {
+    if (!contains(id)) {
         throw std::runtime_error("Paciente nao esta no heap");
     }
-    return data[i];
+    return data[position[id]];
 }
 
 // Remove um paciente qualquer pelo id
 Patient Heap::removeById(int id) {
-    int i = indexOf(id);
-    if (i == -1) {
+    if (!contains(id)) {
         throw std::runtime_error("Paciente nao esta no heap");
     }
-    return removeAt(i);
+    return removeAt(position[id]);
 }
 
 // Troca a prioridade e reorganiza: mais grave sobe, menos grave desce
 void Heap::changePriority(int id, int newPriority) {
-    int i = indexOf(id);
-    if (i == -1) {
+    if (!contains(id)) {
         throw std::runtime_error("Paciente nao esta no heap");
     }
 
+    int i = position[id];             // posicao ja conhecida: sem busca linear
     int oldPriority = data[i].getPriority();
     data[i].setPriority(newPriority);
 

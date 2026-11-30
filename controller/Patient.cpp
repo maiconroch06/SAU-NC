@@ -5,9 +5,7 @@ using namespace std;
 /* =-=-=-=-=-=-=-=-=-=-=-=-= CONSTRUTORES =-=-=-=-=-=-=-=-=-=-=-= */
 
 Patient::Patient() {
-    Patient::globalCounter++;
-    this->id = Patient::globalCounter;
-
+    this->id = 0;
     this->name = "";
     this->age = 0;
     this->complaint = "";
