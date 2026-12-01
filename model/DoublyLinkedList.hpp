@@ -21,17 +21,15 @@ class DoublyLinkedList {
         DoublyLinkedList();
         ~DoublyLinkedList();
 
-        void insertEnd(Patient& patient);               // insere um pedido no final da lista
-        void insertId(Patient& patient, int id);        // insere um pedido em uma posição específica da lista
-        int removePatient(int id);                      // remove um pedido pelo número do pedido
-        NodeList* search(int id) const;                 // busca um pedido pelo número do pedido
- 
-        NodeList* getHead() const;                 // 
-        int size() const;                          // 
-        bool isEmpty() const;                      // verifica se a lista está vazia
+        void insert(Patient& patient);             // Insere um novo objeto no início
+        Patient removeById(int id);                // Remove objeto pelo valor chave
+        Patient removeTop();
         
-        void showPatients() const;                 // exibe todos os pedidos da lista
-
-};
+        int size() const;                          // Retorna o tamanho da pilha
+        bool isEmpty() const;                      // Verifica se a pilha está vazia
+        NodeList* getHead() const;                 // Retorna o head da pilha
+        
+        void showPatients() const;                 // Exibe todos os dados dos objetos da pilha
+    };
 
 #endif
