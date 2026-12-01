@@ -1,9 +1,12 @@
 #ifndef _ON_CALL_MENU_
 #define _ON_CALL_MENU_
 
+#include "model/Heap.hpp"
+#include "model/DoublyLinkedList.hpp"
 #include "model/LinkedQueue.hpp"
+#include "model/LinkedStack.hpp"
 
-void onCallMenu(LinkedQueue& historicPatients, int& currentTime);
+void onCallMenu(Heap& priorityList, LinkedQueue& historicPatients, LinkedStack& actions, DoublyLinkedList& dropoutsList, int& currentTime);
 
 #endif
 
