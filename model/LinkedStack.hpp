@@ -29,14 +29,14 @@ class LinkedStack {
 
     public:
         LinkedStack();
-        LinkedStack(const LinkedStack& originStack);
-        LinkedStack& operator=(const LinkedStack& originStack);
         ~LinkedStack();
 
         void push(const Action& action);
         Action pop();
         Action peek() const;
+        
         bool isEmpty() const;
+
         void showCounterPatients() const;
     };
 

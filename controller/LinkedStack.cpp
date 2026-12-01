@@ -6,62 +6,6 @@ LinkedStack::LinkedStack() {
     top = nullptr;
 }
 
-LinkedStack::LinkedStack(const LinkedStack& originStack) {
-    top = nullptr;
-
-    if (originStack.top != nullptr) {
-        NodeStack* currentOther = originStack.top;
-        NodeStack* lastInserted = nullptr;
-
-        while (currentOther != nullptr) {
-            NodeStack* newNode = new NodeStack();
-            newNode->action = currentOther->action;
-            newNode->next = nullptr;
-
-            if (top == nullptr) {
-                top = newNode;
-            } else {
-                lastInserted->next = newNode;
-            }
-            lastInserted = newNode;
-            currentOther = currentOther->next;
-        }
-    }
-}
-
-LinkedStack& LinkedStack::operator=(const LinkedStack& originStack) {
-    if (this == &originStack) {
-        return *this;
-    }
-
-    while (top != nullptr) {
-        NodeStack* nextNode = top->next;
-        delete top;
-        top = nextNode;
-    }
-
-    if (originStack.top != nullptr) {
-        NodeStack* currentOther = originStack.top;
-        NodeStack* lastInserted = nullptr;
-
-        while (currentOther != nullptr) {
-            NodeStack* newNode = new NodeStack();
-            newNode->action = currentOther->action;
-            newNode->next = nullptr;
-
-            if (top == nullptr) {
-                top = newNode;
-            } else {
-                lastInserted->next = newNode;
-            }
-            lastInserted = newNode;
-            currentOther = currentOther->next;
-        }
-    }
-
-    return *this;
-}
-
 LinkedStack::~LinkedStack() {
     while (!isEmpty()) {
         pop();

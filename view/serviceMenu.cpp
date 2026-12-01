@@ -139,6 +139,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
                         if (choice == 'S') {
                               patient = priorityQueue.removeTop();
+                              patient.setWaitTime(currentTime - patient.getArrival());
                               
                               historicPatients.enqueue(patient);
 

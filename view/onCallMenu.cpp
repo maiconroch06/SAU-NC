@@ -94,8 +94,8 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                         // Qtd de Pacientes registrados
                         int patientsRegistered = patientsServed + patientsDropouts + patientsWaiting;
 
-                        double somPriority[6] = {0};
-                        int countPriority[6] = {0};
+                        double somPriority[5] = {0};
+                        int countPriority[5] = {0};
 
                         NodeQueue* nodeQueue = historicPatients.getHead();
                         // Paciente com maior tempo de espera
@@ -127,9 +127,9 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                                     quantityServicesOutsideTime++;
                               }
 
-
-                              int priority = patient.getPriority();
-                              if (priority >= 1 && priority <= 5) {
+                              // 
+                              int priority = patient.getPriority() - 1;
+                              if (priority >= 0 && priority <= 4) {
                                     somPriority[priority] += waitTime;
                                     countPriority[priority]++;
                               }
@@ -139,7 +139,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
 
                         // Calcula a media de tempo de cada prioridade
                         double avgTimesPrioritys[5];
-                        for (int i = 1; i <= 5; i++) {
+                        for (int i = 0; i < 5; i++) {
                               avgTimesPrioritys[i] = (countPriority[i] > 0) ? (somPriority[i] / countPriority[i]) : 0.0;
                         }
 
@@ -155,11 +155,11 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                         cout << "\n-------------------------------------------------" << endl;
                         
                         cout << "\n # Tempo Medio de Espera" << endl;
-                        cout << "   > [1] - Emergencia: "    << avgTimesPrioritys[1] << " min" << endl;
-                        cout << "   > [2] - Muito Urgente: " << avgTimesPrioritys[2] << " min" << endl;
-                        cout << "   > [3] - Urgente: "       << avgTimesPrioritys[3] << " min" << endl;
-                        cout << "   > [4] - Pouco Urgente: " << avgTimesPrioritys[4] << " min" << endl;
-                        cout << "   > [5] - Nao Urgente: "   << avgTimesPrioritys[5] << " min" << endl;
+                        cout << "   > [1] - Emergencia: "    << avgTimesPrioritys[0] << " min" << endl;
+                        cout << "   > [2] - Muito Urgente: " << avgTimesPrioritys[1] << " min" << endl;
+                        cout << "   > [3] - Urgente: "       << avgTimesPrioritys[2] << " min" << endl;
+                        cout << "   > [4] - Pouco Urgente: " << avgTimesPrioritys[3] << " min" << endl;
+                        cout << "   > [5] - Nao Urgente: "   << avgTimesPrioritys[4] << " min" << endl;
                         
                         cout << "\n-------------------------------------------------" << endl;
                         

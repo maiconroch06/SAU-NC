@@ -21,7 +21,6 @@ class DoublyLinkedList {
         DoublyLinkedList();
         ~DoublyLinkedList();
 
-        void insert(Patient& patient);                  // insere um novo pedido inserido no início
         void insertEnd(Patient& patient);               // insere um pedido no final da lista
         void insertId(Patient& patient, int id);        // insere um pedido em uma posição específica da lista
         int removePatient(int id);                      // remove um pedido pelo número do pedido

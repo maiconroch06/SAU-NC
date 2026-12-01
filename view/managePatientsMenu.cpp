@@ -8,7 +8,7 @@
 
 using namespace std;
 
-void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedList& dropoutsList) {
+void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedList& dropoutsList, int currentTime) {
       int option;
 
       do {
@@ -63,8 +63,6 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                               existPatient = priorityQueue.contains(id);
 
-                              
-                              
                         } while (!existPatient);
                         
                         if (id == 0) break;
@@ -113,7 +111,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << " > Senha: " << oldPatient.getId() << endl;
                               cout << " > Paciente: " << oldPatient.getName() << endl;
                               cout << " > Nova Prioridade: " << newPriority << endl;
-                              cout << " # Antiga Prioridade: " << oldPatient.getPriority() << endl;
+                              cout << " # ANTIGA PRIORIDADE: " << oldPatient.getPriority() << endl;
                               cout << "=======================================================";
 
                         } catch (const exception& e) {
@@ -178,6 +176,8 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               priorityQueue.removeById(id);
                               dropoutsList.insert(dropoutPatient);
                               actions.push({ActionType::DROPOUT, dropoutPatient});
+                              cout << "\n # Desistencia registrada com sucesso!" << endl;
+                              TerminalUtils::pause();
                         }
                         break;
                   }
@@ -245,7 +245,8 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                                           break;
 
                                     case ActionType::DROPOUT:
-                                          dropoutsList.removePatient(id);
+                                          Patient dropoutPatient = dropoutsList.removeById(id);
+                                          dropoutPatient.setWaitTime(currentTime - dropoutPatient.getArrival());
                                           priorityQueue.insert(lastAction.patient);
                                           cout << "\n - Desistencia do paciente #" << id << " desfeita! Ele voltou para a fila." << endl;
                                           break;

@@ -11,10 +11,8 @@ DoublyLinkedList::DoublyLinkedList() {
 
 // destrutor
 DoublyLinkedList::~DoublyLinkedList() {
-    while (head != nullptr) {
-        NodeList* nextNode = head->next;
-        delete head;
-        head = nextNode;
+    while (!isEmpty()) {
+        removeTop();
     }
 }
 
@@ -37,82 +35,23 @@ void DoublyLinkedList::insert(Patient& patient) {
     quantity++;
 }
 
-// insere um pedido no final da lista
-void DoublyLinkedList::insertEnd(Patient& patient) {
-    NodeList* newNode = new NodeList();
-    newNode->data = patient;
-    newNode->next = nullptr;
-
     if (isEmpty()) {
         newNode->previous = nullptr;
-        head = newNode;
-        tail = newNode;
-    } else {
-        newNode->previous = tail;
-        tail->next = newNode;
-        tail = newNode;
+Patient DoublyLinkedList::removeById(int id) {
+    if (this->isEmpty()) {
+        throw runtime_error("LinkedList vazio");
     }
-    quantity++;
-}
-
-// insere um pedido em uma posição específica da lista
-void DoublyLinkedList::insertId(Patient& patient, int id) {
-    // Caso a posição seja no inicio
-    if (id == 0) {
-        insert(patient);
-        return;
-    }
-
-    if (isEmpty()) {
-        return;
-    }
-
+    
     NodeList* current = head;
     
-    // Vai percorrer até encontrar a possição de mudança
-    for (int currentCount = 0; current != nullptr && currentCount < id; currentCount++) {
-        current = current->next;
-    }
-
-    // Se o current for nulo, significa que o indice não foi encontrado
+    // Procura o objeto pelo número
+    while (current != nullptr && current->data.getId() != id) {
+            current = current->next;
+        }
+        
+    // Objeto não encontrado
     if (current == nullptr) {
-        insertEnd(patient); // Inserir no fim caso o índice passe do tamanho
-        return;
-    }
-
-    // Inserir no meio
-    NodeList* newNode = new NodeList();
-    newNode->data = patient;
-    newNode->next = current;
-    newNode->previous = current->previous;
-
-    if (current->previous != nullptr) {
-        current->previous->next = newNode;
-    } else {
-        head = newNode;
-    }
-
-    current->previous = newNode;
-    quantity++;
-}
-
-// remove um pedido pelo número do pedido
-int DoublyLinkedList::removePatient(int id) {
-    if (this->isEmpty()) {
-        return -1;
-    }
-
-    NodeList* current = head;
-
-    // Procura o pedido pelo número
-    while (current != nullptr &&
-           current->data.getId() != id) {
-        current = current->next;
-    }
-
-    // Pedido não encontrado
-    if (current == nullptr) {
-        return -2;
+        throw runtime_error("Objeto nao encontrado");
     }
 
     // Atualiza o nó anterior ou o início da lista
@@ -134,40 +73,43 @@ int DoublyLinkedList::removePatient(int id) {
         tail = nullptr;
     }
 
-    delete current;
+    // Pega o objeto do nó
+    Patient patient = current->data;
+    
     quantity--;
-
-    return 0;
+    delete current;
+    return patient;
 }
 
-
-// busca um pedido pelo número do pedido
-NodeList* DoublyLinkedList::search(int id) const {
+Patient DoublyLinkedList::removeTop() {
     if (isEmpty()) {
-        return nullptr;
+        throw runtime_error("LinkedList vazio");
     }
 
+    // Acesso o nó do topo
     NodeList* current = head;
-    while (current != nullptr) {
-        if (current->data.getId() == id) {
-            current->data.show();
-            return current;
-        }
-        current = current->next;
-    }
-
-    return nullptr;
+    // Altero o topo para o proximo
+    head = head->next;
+    
+    // Aceso o objeto do nó
+    Patient removed = current->data;
+    
+    quantity--;
+    delete current;
+    return removed;
 }
 
+// 
 NodeList* DoublyLinkedList::getHead() const {
     return head;
 }
 
+// Retorna o tamanho da lista
 int DoublyLinkedList::size() const {
     return quantity;
 }
 
-// verifica se a lista está vazia
+// Verifica se a lista está vazia
 bool DoublyLinkedList::isEmpty() const {
     return head == nullptr;
 }

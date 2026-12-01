@@ -92,7 +92,7 @@ void mainMenu() {
                   break;
                   
                   case 2:
-                        managePatientsMenu(priorityList, actions, dropoutsList);
+                        managePatientsMenu(priorityList, actions, dropoutsList, currentTime);
                   break;
                   
                   case 3:

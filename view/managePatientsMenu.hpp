@@ -3,7 +3,7 @@
 
 #include "model/Heap.hpp"
 
-void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedList& dropoutsList);
+void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedList& dropoutsList, int currentTime);
 
 #endif
 

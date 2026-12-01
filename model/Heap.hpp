@@ -27,6 +27,8 @@ class Heap {
         Patient removeAt(int i);                         // remove o no do indice i
 
     public:
+        Heap();
+        ~Heap();
         void insert(const Patient& patient);
         Patient removeTop();
         const Patient& peek() const;

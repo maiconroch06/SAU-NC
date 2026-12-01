@@ -91,6 +91,16 @@ Patient Heap::removeAt(int i) {
 
 // ======================= PUBLICOS =======================
 
+Heap::Heap() {
+    this->data.clear();
+    this->position.clear();
+}
+
+Heap::~Heap() {
+    this->data.clear();
+    this->position.clear();
+}
+
 // Coloca no fim do vetor e sobe ate a posicao correta
 void Heap::insert(const Patient& patient) {
     int id = patient.getId();
