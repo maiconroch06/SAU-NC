@@ -35,8 +35,6 @@ void DoublyLinkedList::insert(Patient& patient) {
     quantity++;
 }
 
-    if (isEmpty()) {
-        newNode->previous = nullptr;
 Patient DoublyLinkedList::removeById(int id) {
     if (this->isEmpty()) {
         throw runtime_error("LinkedList vazio");
