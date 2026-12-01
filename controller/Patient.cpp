@@ -22,31 +22,19 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
     this->complaint = complaint;
     this->priority = priority;
     this->arrival = currentTime;
+    this->waitTime = 0;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
 void Patient::show() const {
-    cout << "  > Senha: "         << getId()       << "         > Paciente: "        << getName()        << endl;
-    cout << "  > Idade: "           << getAge()      << "         > Queixa: "          << getComplaint() << endl;
-    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << getArrival()       << endl;
+    cout << "  - Senha: "           << getId()       << "         - Paciente: "    << getName()                  << endl;
+    cout << "  - Idade: "           << getAge()      << "         - Queixa: "      << getComplaint()             << endl;
+    cout << "  - Prioridade: "      << getPriority() << "     - Tempo de Espera: " << getWaitTime() << endl;
 }
-
-void Patient::show(int currentTime) const {
-    cout << "  > Senha: "           << getId()       << "         > Paciente: "    << getName()                  << endl;
-    cout << "  > Idade: "           << getAge()      << "         > Queixa: "      << getComplaint()             << endl;
-    cout << "  > Prioridade: "      << getPriority() << "     > Tempo de Espera: " << currentTime - getArrival() << endl;
-}
-
-    // cout << "  > Senha: "         << getId() << endl;
-    // cout << "  > Paciente: "        << getName() << endl;
-    // cout << "  > Idade: "           << getAge() << endl;
-    // cout << "  > Queixa: "          << getComplaint() << endl;
-    // cout << "  > Prioridade: "      << getPriority() << endl;
-    // cout << "  > Tempo de Espera: " << getArrival() << endl;
 
 void Patient::showSummary() const {
-    cout << "  > Senha: " << getId() << "                   > Paciente: " << getName() << endl;
+    cout << "  - Senha: " << getId() << "  - Paciente: " << getName() << "  - Prioridade: " << getPriority() << endl;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS GETTERS =-=-=-=-=-=-=-=-=-=-=-= */
@@ -75,9 +63,13 @@ int Patient::getArrival() const {
     return this->arrival;
 }
 
+int Patient::getWaitTime() const {
+    return this->waitTime;
+}
+
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS SETTERS =-=-=-=-=-=-=-=-=-=-=-= */
 
-// ID não pode ser alterado, logo não tem metodo setter pra si.
+// ID não pode ser alterado.
 
 void Patient::setName(string& name) {
     this->name = name;
@@ -97,4 +89,8 @@ void Patient::setPriority(int priority) {
 
 void Patient::setArrival(int arrival) {
     this->arrival = arrival;
+}
+
+void Patient::setWaitTime(int waitTime) {
+    this->waitTime = waitTime;
 }

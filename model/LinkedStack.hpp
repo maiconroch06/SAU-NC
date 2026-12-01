@@ -20,6 +20,9 @@ struct NodeStack {
     NodeStack* next;
 };
 
+// Função: Pilha de ações, vai guardar o as ações realizadas quando:
+//          um atendimento é registrado, quando é alterado o atendimento
+//          e quando ocorrer um paciente desistir.
 class LinkedStack {
     private:
         NodeStack* top;

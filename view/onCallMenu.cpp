@@ -9,7 +9,7 @@
 
 using namespace std;
 
-void onCallMenu(Heap& priorityList, LinkedQueue& historicPatients, LinkedStack& actions, DoublyLinkedList& dropoutsList, int& currentTime) {
+void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicPatients, DoublyLinkedList& dropoutsList, int& currentTime) {
       int option;
 
       do {
@@ -24,129 +24,171 @@ void onCallMenu(Heap& priorityList, LinkedQueue& historicPatients, LinkedStack& 
             cin >> option;
 
             switch (option) {
-                  case 1:
-
+                  case 1: {
                         currentTime += 10;
-                        // quando avançar deve fazer duas coisas:
-                           // se o tempo execeu o tempo ideal do paciente, aumente o nivel de prioridade
-                           // pilha de açoes fica zerada
 
-                        
-                  break;
+                        // Esvazia a pilha de acoes ao avancar o relogio
+                        while (!actions.isEmpty()) {
+                              actions.pop();
+                        }
+
+                        // Retira os pacientes da Heap para atualizar o tempo de espera e a prioridade
+                        LinkedQueue auxQueue;
+                        while (!priorityList.isEmpty()) {
+                              Patient patient = priorityList.removeTop();
+
+                              // Atualiza o tempo de espera atual do paciente
+                              int currentWait = currentTime - patient.getArrival();
+                              patient.setWaitTime(currentWait);
+
+                              // Limites recomendados
+                              int maxIdealTime = 0;
+                              switch (patient.getPriority()) {
+                                    case 1: maxIdealTime = 0;   break;   // Emergencia
+                                    case 2: maxIdealTime = 10;  break;   // Muito Urgente
+                                    case 3: maxIdealTime = 60;  break;   // Urgente
+                                    case 4: maxIdealTime = 120; break;   // Pouco Urgente
+                                    case 5: maxIdealTime = 240; break;   // Nao Urgente
+                              }
+
+                              // Se excedeu o tempo ideal do Paciente e ainda nao e Emergencia, aumenta a gravidade
+                              if (currentWait > maxIdealTime && patient.getPriority() > 1) {
+                                    patient.setPriority(patient.getPriority() - 1);
+                              }
+
+                              auxQueue.enqueue(patient);
+                        }
+
+                        // Reinsere todos os pacientes na Heap (reorganizando automaticamente)
+                        while (!auxQueue.isEmpty()) {
+                              Patient p = auxQueue.getHead()->patient;
+                              auxQueue.dequeue();
+                              priorityList.insert(p);
+                        }
+
+                        cout << "\n # Relogio avancado em +10 minutos! (Tempo atual: " << currentTime << " min)" << endl;
+                        cout << " # Prioridades atualizadas e pilha de acoes limpo." << endl;
+                        TerminalUtils::pause();
+                        break;
+                  }
                   
                   case 2: {
                         if (historicPatients.isEmpty() && priorityList.isEmpty() && dropoutsList.isEmpty()) {
-                              cout << "Erro: Nenhum dado registrado no plantao!" << endl;
+                              cout << " # Nenhum dado registrado no plantao!" << endl;
                               TerminalUtils::pause();
                               break;
                         }
 
+                        // Qtd de atendimentos que ultrapassou o tempo ideal
                         int quantityServicesOutsideTime = 0;
+
+                        // Qtd de Pacientes atendidos
                         int patientsServed = historicPatients.size();
+                        
+                        // Qtd de Pacientes em espera
                         int patientsWaiting = priorityList.size();
                         
-                        // Conta desistentes percorrendo a DoublyLinkedList
-                        // (Confirma no DoublyLinkedList.hpp se o ponteiro inicial se chama getHead())
-                        int patientsDropouts = 0;
-                        NodeList* nodeDrop = dropoutsList.getHead(); 
-                        while (nodeDrop != nullptr) {
-                              patientsDropouts++;
-                              nodeDrop = nodeDrop->next;
-                        }
-
+                        // Qtd de Pacientes desistentes
+                        int patientsDropouts = dropoutsList.size();
+                        
+                        // Qtd de Pacientes registrados
                         int patientsRegistered = patientsServed + patientsDropouts + patientsWaiting;
 
                         double somPriority[6] = {0};
                         int countPriority[6] = {0};
 
                         NodeQueue* nodeQueue = historicPatients.getHead();
+                        // Paciente com maior tempo de espera
                         Patient patientMaxTime;
                         int maxWaitTime = -1;
 
                         while (nodeQueue != nullptr) {
-                              Patient p = nodeQueue->patient;
-
-                              // TODO: Confirma no Patient.hpp o getter da hora em que foi atendido (ex: p.getArrival()).
-                              // Se ainda nao existir esse atributo no Patient, podes testar com: int waitTime = currentTime - p.getArrival();
-                              int waitTime = p.getArrival() - p.getArrival();
+                              Patient patient = nodeQueue->patient;
+                              int waitTime = patient.getWaitTime();
 
                               // Verifica maior tempo de espera
                               if (waitTime > maxWaitTime) {
                                     maxWaitTime = waitTime;
-                                    patientMaxTime = p;
+                                    patientMaxTime = patient;
                               }
 
-                              // Limites recomendados pelo Protocolo de Manchester (em minutos)
+                              // Limites recomendados
                               int maxRecommended = 0;
-                              switch (p.getPriority()) {
-                                    case 1: maxRecommended = 0;   break; // Emergencia
-                                    case 2: maxRecommended = 10;  break; // Muito Urgente
-                                    case 3: maxRecommended = 60;  break; // Urgente
-                                    case 4: maxRecommended = 120; break; // Pouco Urgente
-                                    case 5: maxRecommended = 240; break; // Nao Urgente
+                              switch (patient.getPriority()) {
+                                    case 1: maxRecommended = 0;   break;   // Emergencia
+                                    case 2: maxRecommended = 10;  break;   // Muito Urgente
+                                    case 3: maxRecommended = 60;  break;   // Urgente
+                                    case 4: maxRecommended = 120; break;   // Pouco Urgente
+                                    case 5: maxRecommended = 240; break;   // Nao Urgente
                               }
 
+                              // Contagem dos atendimentos que ultrapassou o tempo ideal
                               if (waitTime > maxRecommended) {
                                     quantityServicesOutsideTime++;
                               }
 
-                              int prio = p.getPriority();
-                              if (prio >= 1 && prio <= 5) {
-                                    somPriority[prio] += waitTime;
-                                    countPriority[prio]++;
+
+                              int priority = patient.getPriority();
+                              if (priority >= 1 && priority <= 5) {
+                                    somPriority[priority] += waitTime;
+                                    countPriority[priority]++;
                               }
 
                               nodeQueue = nodeQueue->next;
                         }
 
-                        // Calcula a media protegendo contra divisao por zero
-                        double avgTimePriority1 = (countPriority[1] > 0) ? (somPriority[1] / countPriority[1]) : 0.0;
-                        double avgTimePriority2 = (countPriority[2] > 0) ? (somPriority[2] / countPriority[2]) : 0.0;
-                        double avgTimePriority3 = (countPriority[3] > 0) ? (somPriority[3] / countPriority[3]) : 0.0;
-                        double avgTimePriority4 = (countPriority[4] > 0) ? (somPriority[4] / countPriority[4]) : 0.0;
-                        double avgTimePriority5 = (countPriority[5] > 0) ? (somPriority[5] / countPriority[5]) : 0.0;
+                        // Calcula a media de tempo de cada prioridade
+                        double avgTimesPrioritys[5];
+                        for (int i = 1; i <= 5; i++) {
+                              avgTimesPrioritys[i] = (countPriority[i] > 0) ? (somPriority[i] / countPriority[i]) : 0.0;
+                        }
 
+                        TerminalUtils::clear();
                         cout << "=-=-=-=-=-=-=-=-= RELATORIO GERAL =-=-=-=-=-=-=-=" << endl;
-
-                        cout << " # Total de Pacientes" << endl;
+                        
+                        cout << "\n # Total de Pacientes" << endl;
                         cout << "   > Registrados: " << patientsRegistered << endl;
                         cout << "   > Atendidos: "   << patientsServed << endl;
                         cout << "   > Desistentes: " << patientsDropouts << endl;
                         cout << "   > Em aguardo: "  << patientsWaiting << endl;
-
+                        
+                        cout << "\n-------------------------------------------------" << endl;
+                        
                         cout << "\n # Tempo Medio de Espera" << endl;
-                        cout << "   > [1] - Emergencia: "    << avgTimePriority1 << " min" << endl;
-                        cout << "   > [2] - Muito Urgente: " << avgTimePriority2 << " min" << endl;
-                        cout << "   > [3] - Urgente: "       << avgTimePriority3 << " min" << endl;
-                        cout << "   > [4] - Pouco Urgente: " << avgTimePriority4 << " min" << endl;
-                        cout << "   > [5] - Nao Urgente: "   << avgTimePriority5 << " min" << endl;
-
+                        cout << "   > [1] - Emergencia: "    << avgTimesPrioritys[1] << " min" << endl;
+                        cout << "   > [2] - Muito Urgente: " << avgTimesPrioritys[2] << " min" << endl;
+                        cout << "   > [3] - Urgente: "       << avgTimesPrioritys[3] << " min" << endl;
+                        cout << "   > [4] - Pouco Urgente: " << avgTimesPrioritys[4] << " min" << endl;
+                        cout << "   > [5] - Nao Urgente: "   << avgTimesPrioritys[5] << " min" << endl;
+                        
+                        cout << "\n-------------------------------------------------" << endl;
+                        
                         cout << "\n # Maior Tempo de Espera" << endl;
                         if (patientsServed > 0) {
-                              cout << "   > Senha:  "          << patientMaxTime.getId() << endl;
-                              cout << "   > Paciente:  "       << patientMaxTime.getName() << endl;
-                              cout << "   > Tempo de Espera: " << maxWaitTime << " min" << endl;
+                              cout << "   - Senha:  "          << patientMaxTime.getId() << endl;
+                              cout << "   - Paciente:  "       << patientMaxTime.getName() << endl;
+                              cout << "   - Tempo de Espera: " << maxWaitTime << " min" << endl;
                         } else {
-                              cout << "   > Nenhum paciente atendido ainda." << endl;
+                              cout << "   # Nenhum paciente atendido ainda." << endl;
                         }
 
-                        cout << "\n # Atendimentos Fora do Tempo Ideal: " << quantityServicesOutsideTime << endl << endl;
+                        cout << "\n-------------------------------------------------" << endl;
+
+                        cout << "\n - Atendimentos Fora do Tempo Ideal: " << quantityServicesOutsideTime << endl << endl;
 
                         cout << "============== LISTAGEM DE ATENDIDOS =============" << endl;
                         if (patientsServed > 0) {
-                              historicPatients.showPatients(); // Metodo real da tua LinkedQueue
+                              historicPatients.showPatients();
                         } else {
-                              cout << "   Nenhum paciente atendido ate o momento." << endl;
+                              cout << " # Nenhum paciente atendido ate o momento." << endl;
                         }
-                        cout << "=================================================" << endl;
+                        cout << "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
 
                         TerminalUtils::pause();
                         break;
                   }
                   
-                  case 0:
-
-                  break;
+                  case 0: break;
 
                   default:
                         cout << "\n################### OPCAO INVALIDA ###################";

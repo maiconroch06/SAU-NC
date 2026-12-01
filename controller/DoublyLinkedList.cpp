@@ -1,5 +1,4 @@
 #include "../model/DoublyLinkedList.hpp"
-#include "../utils/TerminalUtils.hpp"
 
 using namespace std;
 
@@ -7,6 +6,7 @@ using namespace std;
 DoublyLinkedList::DoublyLinkedList() {
     head = nullptr;
     tail = nullptr;
+    quantity = 0;
 }
 
 // destrutor
@@ -34,6 +34,7 @@ void DoublyLinkedList::insert(Patient& patient) {
     }
     
     head = newNode;
+    quantity++;
 }
 
 // insere um pedido no final da lista
@@ -51,6 +52,7 @@ void DoublyLinkedList::insertEnd(Patient& patient) {
         tail->next = newNode;
         tail = newNode;
     }
+    quantity++;
 }
 
 // insere um pedido em uma posição específica da lista
@@ -62,7 +64,6 @@ void DoublyLinkedList::insertId(Patient& patient, int id) {
     }
 
     if (isEmpty()) {
-        cerr << "\n # Erro: Lista vazia!" << endl;
         return;
     }
 
@@ -92,12 +93,12 @@ void DoublyLinkedList::insertId(Patient& patient, int id) {
     }
 
     current->previous = newNode;
+    quantity++;
 }
 
 // remove um pedido pelo número do pedido
 int DoublyLinkedList::removePatient(int id) {
     if (this->isEmpty()) {
-        cerr << "\n # Erro: Lista vazia!" << endl;
         return -1;
     }
 
@@ -111,7 +112,6 @@ int DoublyLinkedList::removePatient(int id) {
 
     // Pedido não encontrado
     if (current == nullptr) {
-        cerr << "\n # Erro: Pedido nao encontrado!" << endl;
         return -2;
     }
 
@@ -135,8 +135,8 @@ int DoublyLinkedList::removePatient(int id) {
     }
 
     delete current;
+    quantity--;
 
-    cout << "\nPedido removido com sucesso!" << endl;
     return 0;
 }
 
@@ -144,7 +144,6 @@ int DoublyLinkedList::removePatient(int id) {
 // busca um pedido pelo número do pedido
 NodeList* DoublyLinkedList::search(int id) const {
     if (isEmpty()) {
-        cerr << "\n|          # Lista vazia!                       |" << endl;
         return nullptr;
     }
 
@@ -156,59 +155,19 @@ NodeList* DoublyLinkedList::search(int id) const {
         }
         current = current->next;
     }
-    // cerr << "\n|         # Erro: Pedido nao encontrado!       |" << endl;
+
     return nullptr;
+}
+
+NodeList* DoublyLinkedList::getHead() const {
+    return head;
+}
+
+int DoublyLinkedList::size() const {
+    return quantity;
 }
 
 // verifica se a lista está vazia
 bool DoublyLinkedList::isEmpty() const {
     return head == nullptr;
-}
-
-// exibe o proximo pedido
-int DoublyLinkedList::nextPatient(int id) const {
-    if (isEmpty()) {
-        cerr << "\n # Erro: Lista vazia!" << endl;
-        return -1;
-    }
-
-    NodeList* current = head;
-    while (current != nullptr && current->data.getId() != id) {
-        current = current->next;
-    }
-    
-    if (current == nullptr) {
-        cerr << "\n # Erro: Pedido nao encontrado!" << endl;
-        return -2;
-    }
-
-    if (current->next == nullptr) {
-        return head->data.getId();
-    }
-
-    return current->next->data.getId();
-}
-
-// exibe o pedido anterior
-int DoublyLinkedList::previousPatient(int id) const {
-    if (isEmpty()) {
-        cerr << "\n # Erro: Lista vazia!" << endl;
-        return -1;
-    }
-
-    NodeList* current = head;
-    while (current != nullptr && current->data.getId() != id) {
-        current = current->next;
-    }
-    
-    if (current == nullptr) {
-        cerr << "\n # Erro: Pedido nao encontrado!" << endl;
-        return -2;
-    }
-
-    if (current->previous == nullptr) {
-        return tail->data.getId();
-    }
-
-    return current->previous->data.getId();
 }

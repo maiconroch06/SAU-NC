@@ -11,9 +11,10 @@ class Patient {
         int id;             // Número sequencial único gerado pelo sistema (senha de atendimento) 
         string name;        // Nome do paciente
         int age;            // Idade em anos 
-        string complaint;   // Queixa           Descrição curta da queixa principal
-        int priority;       // Prioridade       Inteiro de 1 (vermelho) a 5 (azul)
-        int arrival;        // Tempo de espera  Instante de chegada, em minutos simulados desde o início do plantão
+        string complaint;   // Queixa             Descrição curta da queixa principal
+        int priority;       // Prioridade         Inteiro de 1 (vermelho) a 5 (azul)
+        int arrival;        // Tempo de chegada   Definido no momento da chegada o valor de currentTime 
+        int waitTime;       // Tempo de espera    Instante de chegada, em minutos simulados desde o início do plantão
 
     public:
         inline static int globalCounter = 0; // Contador global do id
@@ -24,7 +25,6 @@ class Patient {
 
         // =-=-=-=-= Outros Metodos =-=-=-=-=
         void show() const;
-        void show(int currentTime) const;
         void showSummary() const;
 
         // =-=-=-=-= Metodos Getters =-=-=-=-=
@@ -34,6 +34,7 @@ class Patient {
         string getComplaint() const;
         int getPriority() const;
         int getArrival() const;
+        int getWaitTime() const;
 
         // =-=-=-=-= Metodos Setters =-=-=-=-=
         void setName(string& name);
@@ -41,6 +42,7 @@ class Patient {
         void setComplaint(string& complaint);
         void setPriority(int priority);
         void setArrival(int arrival);
+        void setWaitTime(int waitTime);
 
 };
 

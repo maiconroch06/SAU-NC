@@ -96,7 +96,7 @@ void mainMenu() {
                   break;
                   
                   case 3:
-                        onCallMenu(priorityList, historicPatients, actions, dropoutsList, currentTime);
+                        onCallMenu(priorityList, actions, historicPatients, dropoutsList, currentTime);
                   break;
 
                   case 0:

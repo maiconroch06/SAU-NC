@@ -6,7 +6,7 @@
 #include "model/LinkedQueue.hpp"
 #include "model/LinkedStack.hpp"
 
-void onCallMenu(Heap& priorityList, LinkedQueue& historicPatients, LinkedStack& actions, DoublyLinkedList& dropoutsList, int& currentTime);
+void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicPatients, DoublyLinkedList& dropoutsList, int& currentTime);
 
 #endif
 

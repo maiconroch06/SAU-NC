@@ -34,8 +34,9 @@ $(TARGET): $(OBJS)
 
 # Limpar arquivos temporários
 clean:
-	rm -f $(OBJS) $(TARGET)
+	del /Q main.o controller\*.o view\*.o utils\*.o programa.exe 2>nul || exit 0
 
 # Compilar e executar
 run: all
 	./$(TARGET)
+

@@ -1,15 +1,13 @@
-// Funcao: Definir a ordem de atendimento de acordo com a prioridade do paciente.
-// Min-Heap de pacientes implementado sobre vetor
-
 #ifndef _HEAP_
 #define _HEAP_
 
 #include <vector>
-
 #include "Patient.hpp"
 
 using namespace std;
 
+// Min-Heap de pacientes implementado sobre vetor
+// Funcao: Definir a ordem de atendimento de acordo com a prioridade do paciente.
 class Heap {
     private:
         vector<Patient> data;   // armazenamento do heap
@@ -29,16 +27,16 @@ class Heap {
         Patient removeAt(int i);                         // remove o no do indice i
 
     public:
-        void insert(const Patient& patient);             // O(log n)
-        Patient removeTop();                             // O(log n)
-        const Patient& peek() const;                     // O(1)
-        bool contains(int id) const;                     // O(1)
-        const Patient& get(int id) const;                // O(1)
-        Patient removeById(int id);                      // O(log n)
-        void changePriority(int id, int newPriority);    // O(log n)
-        int size() const;                                // O(1)
-        bool isEmpty() const;                            // O(1)
-};
+        void insert(const Patient& patient);
+        Patient removeTop();
+        const Patient& peek() const;
+        bool contains(int id) const;
+        const Patient& get(int id) const;
+        Patient removeById(int id);
+        void changePriority(int id, int newPriority);
+        int size() const;
+        bool isEmpty() const;
+    };
 
 #endif
 

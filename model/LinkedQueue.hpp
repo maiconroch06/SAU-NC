@@ -1,6 +1,3 @@
-//Função: Histórico de pacientes atendidos, preservando a ordem de chamada.
-// A pilha vai ficar aqui? Qual e aonde?
-
 #ifndef _LINKED_QUEUE_
 #define _LINKED_QUEUE_
 
@@ -12,6 +9,7 @@ struct NodeQueue {
     NodeQueue* next;
 };
 
+//Função: Histórico de pacientes atendidos, preservando a ordem de chamada.
 class LinkedQueue {
     private:
         NodeQueue* head;

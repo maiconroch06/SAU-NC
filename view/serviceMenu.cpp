@@ -29,11 +29,9 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
             if (cin.fail()) {
                   cin.clear();
-                  cin.ignore(1000, '\n');
                   option = -1;
-            } else {
-                  cin.ignore(1000, '\n');
             }
+            cin.ignore(1000, '\n');
 
             switch (option) {
                   case 1: {
@@ -42,7 +40,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         
                         TerminalUtils::clear();
                         cout << "================== DADOS DO PACIENTE =================" << endl;
-                        cout << " - Nome: ";
+                        cout << " > Nome: ";
                         getline(cin, name);
                         
                         do {
@@ -52,7 +50,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                                     cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                               }
 
-                              cout << " - Idade: ";
+                              cout << " > Idade: ";
                               cin >> age;
 
                               // Caso o usuario tenha digitado letra
@@ -66,7 +64,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
                         cin.ignore(1000, '\n'); // limpar o buffer do teclado (Enter que sobrou)
 
-                        cout << " - Queixa: ";
+                        cout << " > Queixa: ";
                         getline(cin, complaint);
                         
                         do {
@@ -79,7 +77,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               cout << "      --------- Niveis de Prioridade ---------" << endl;
                               cout << "      | [1] Emergencia     [2] Muito Urgente |" << endl;
                               cout << "      | [3] Urgente        [4] Pouco Urgente |" << endl;
-                              cout << "      | [5] Nao Urgente                      |" << endl;
+                              cout << "      | [5] Nao Urgente    [0] Cancelar      |" << endl;
                               cout << "      ----------------------------------------" << endl;
 
                               cout << " - Prioridade: ";
@@ -89,10 +87,14 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               if (cin.fail()) {
                                     cin.clear();             // limpa o erro
                                     cin.ignore(1000, '\n');  // joga fora o texto digitado
-                                    priority = 0;            // valor invalido, para o laco repetir
+                                    priority = -1;           // valor invalido, para o laco repetir
                               }
+                              
+                              if (priority == 0) break;
 
                         } while (priority < 1 || priority > 5);
+
+                        if (priority == 0) break;
 
                         try {
                               Patient newPatient(name, age, complaint, priority, currentTime);
@@ -105,7 +107,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               cout << "======================================================";
 
                         } catch (const exception& e) {
-                              cout << " Erro: " << e.what() << endl;
+                              cout << " # Erro: " << e.what() << endl;
                         }
                         TerminalUtils::pause();
                         break;
@@ -113,30 +115,34 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                   
                   case 2: {
                         if (priorityQueue.isEmpty()) {
-                              cout << "Lista vazia" << endl;                              
+                              cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
                         
                         Patient patient = priorityQueue.peek();
-                        cout << "================== Proximo Paciente ==================" << endl;
-                        patient.show();
-                        cout << "======================================================" << endl;
-                        cout << " - Tempo de espera: " << (currentTime - patient.getArrival()) << " min" << endl;
-
+                        
                         char choice;
-                        do {      
-                              cout << "\n Deseja prosseguir com esta operacao? (S/n): ";
+                        do {
+                              TerminalUtils::clear();
+                              cout << "================== Proximo Paciente ==================" << endl;
+                              patient.show();
+                              cout << "======================================================" << endl;
+
+                              cout << "\n > Deseja prosseguir com esta operacao? (S/n): ";
                               cin >> choice;
+                              
                               cin.ignore(1000, '\n');
                               choice = toupper(choice);
+
                         } while (choice != 'S' && choice != 'N');
 
                         if (choice == 'S') {
                               patient = priorityQueue.removeTop();
+                              
                               historicPatients.enqueue(patient);
-                              TerminalUtils::clear();
-                              cout << " # Paciente chamado para atendimento!" << endl;
+
+                              cout << "\n # Paciente chamado para atendimento!" << endl;
                               TerminalUtils::pause();
                         }
                         break;
@@ -144,7 +150,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         
                   case 3:
                         if (priorityQueue.isEmpty()) {
-                              cout << "Lista vazia" << endl;                              
+                              cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
@@ -159,32 +165,34 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
                   case 4: {
                         if (priorityQueue.isEmpty()) {
-                              cout << "Lista vazia" << endl;                              
+                              cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
                               TerminalUtils::pause();
                               break;
                         }
 
                         Heap copy = priorityQueue;
-                        int quantityPacients = copy.size();
+                        int quantityPatients = copy.size();
                         int i = 1;
 
                         TerminalUtils::clear();
                         cout << "\n=================== FILA DE ESPERA ===================";
                         while (!copy.isEmpty()) {
-                              cout << "\n [ " << i++ << " da fila ]" << endl;
-                              copy.removeTop().show(currentTime);
+                              Patient p = copy.removeTop();
+                              
+                              cout << "\n # " << i++ << " da fila" << endl;
+                              p.show();
                               cout << "------------------------------------------------------";
                         }
-                        cout << "\n - Total de Pacientes na Fila: " << quantityPacients << endl;
+                        cout << "\n - Tempo Atual e Plantao: " << currentTime << endl;
+                        cout << " - Total de Pacientes na Fila: " << quantityPatients << endl;
                         TerminalUtils::pause();
                         break;
                   }
 
-                  case 0:
-                  break;
+                  case 0: break;
 
                   default:
-                        cout << "\n################### OPCAO INVALIDA ###################";
+                        cout << "\n################### OPCAO INVALIDA ###################\n";
                         TerminalUtils::pause();
                   break;
             }
