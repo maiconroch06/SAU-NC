@@ -4,30 +4,34 @@
 
 // ======================= PRIVADOS =======================
 
+// Nó Pai
 int Heap::parent(int i) const {
     return (i - 1) / 2;
 }
 
+// Nó Filho Esquerdo
 int Heap::leftChild(int i) const {
     return 2 * i + 1;
 }
 
+// Nó Filho Direito
 int Heap::rightChild(int i) const {
     return 2 * i + 2;
 }
 
-// 1) menor prioridade (numero menor = mais grave) vem primeiro
-// 2) mesma prioridade: quem chegou antes vem primeiro
-// 3) mesma prioridade e chegada: menor id vem primeiro
+// Críterios de Ordenação
 bool Heap::hasPrecedence(const Patient& a, const Patient& b) const {
+    // Menor prioridade (numero menor = mais grave) vem primeiro
     if (a.getPriority() != b.getPriority()) {
         return a.getPriority() < b.getPriority();
     }
 
+    // Mesma prioridade: quem chegou antes vem primeiro
     if (a.getArrival() != b.getArrival()) {
         return a.getArrival() < b.getArrival();
     }
 
+    // Mesma prioridade e chegada: menor id vem primeiro
     return a.getId() < b.getId();
 }
 
