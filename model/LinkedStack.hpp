@@ -3,12 +3,7 @@
 
 #include <iostream>
 #include "Patient.hpp"
-
-enum class ActionType {
-    ARRIVAL,      // Registrar chegada
-    RECLASSIFY,   // Reclassificar paciente
-    DROPOUT       // Registrar desistência
-};
+#include "enum/ActionType.hpp"
 
 struct Action {
     ActionType type;

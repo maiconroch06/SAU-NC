@@ -1,10 +1,12 @@
 #include <iostream>
 #include <cctype>
 
+#include "utils/Util.hpp"
+
+#include "enum/ActionType.hpp"
 #include "model/Heap.hpp"
 #include "model/DoublyLinkedList.hpp"
 #include "model/LinkedStack.hpp"
-#include "utils/TerminalUtils.hpp"
 
 using namespace std;
 
@@ -12,7 +14,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
       int option;
 
       do {
-            TerminalUtils::clear();
+            Util::clear();
             cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
             cout << "| [1] Reclassificar paciente                         |" << endl;
             cout << "| [2] Registrar desistencia                          |" << endl;
@@ -33,7 +35,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                   case 1: {
                         if (priorityQueue.isEmpty()) {
                               cout << "Lista vazia" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
 
@@ -42,7 +44,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         Patient oldPatient;
 
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               if (!existPatient) {
                                     cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                                     cout << "    | # Erro: Paciente nao encontrado!          |" << endl;
@@ -71,7 +73,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         
                         int newPriority = 1;
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               if (newPriority < 1 || newPriority > 5) {
                                     cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                                     cout << "    |  # Erro: Adicione um intervalo de 1 a 5!  |" << endl;
@@ -106,25 +108,25 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               actions.push({ActionType::RECLASSIFY, oldPatient});
                               priorityQueue.changePriority(id, newPriority);
                               
-                              TerminalUtils::clear();
+                              Util::clear();
                               cout << "========= Paciente Reclassificado com Sucesso =========" << endl;
                               cout << " > Senha: " << oldPatient.getId() << endl;
                               cout << " > Paciente: " << oldPatient.getName() << endl;
                               cout << " > Nova Prioridade: " << newPriority << endl;
                               cout << " # ANTIGA PRIORIDADE: " << oldPatient.getPriority() << endl;
-                              cout << "=======================================================";
+                              cout << "=======================================================" << endl;
 
                         } catch (const exception& e) {
                               cout << " Erro ao reclassificar: " << e.what() << endl;
                         }
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
                   }
 
                   case 2: {
                         if (priorityQueue.isEmpty()) {
                               cout << "Lista vazia" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
 
@@ -132,7 +134,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         bool existPatient = true;
                         
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               if (!existPatient) {
                                     cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                                     cout << "    | # Erro: Paciente nao encontrado!          |" << endl;
@@ -161,7 +163,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         Patient dropoutPatient = priorityQueue.get(id);
                         char choice;
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               cout << "================= Paciente Desistente ================" << endl;
                               dropoutPatient.show();
                               cout << "======================================================";
@@ -177,7 +179,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               dropoutsList.insert(dropoutPatient);
                               actions.push({ActionType::DROPOUT, dropoutPatient});
                               cout << "\n # Desistencia registrada com sucesso!" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                         }
                         break;
                   }
@@ -187,7 +189,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                               cout << "    | # Erro: Nenhuma alteracao encontrada!     |" << endl;
                               cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
 
@@ -205,7 +207,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                         char choice;
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               cout << "================= DESFAZER ULTIMA ACAO ===============" << endl;
                               lastAction.patient.show();
                               cout << "======================================================" << endl;
@@ -255,7 +257,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << "\n # Erro ao desfazer: " << e.what() << endl;
                         }
 
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
                   }
 
@@ -263,7 +265,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                   default:
                         cout << "\n################### OPCAO INVALIDA ###################\n";
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
             }
 

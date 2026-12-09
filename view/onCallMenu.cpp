@@ -1,11 +1,13 @@
 #include <iostream>
 
+#include "utils/Util.hpp"
+
+#include "enum/ActionType.hpp"
 #include "model/Patient.hpp"
 #include "model/Heap.hpp"
 #include "model/DoublyLinkedList.hpp"
 #include "model/LinkedQueue.hpp"
 #include "model/LinkedStack.hpp"
-#include "utils/TerminalUtils.hpp"
 
 using namespace std;
 
@@ -13,7 +15,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
       int option;
 
       do {
-            TerminalUtils::clear();
+            Util::clear();
             cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
             cout << "| [1] Avancar relogio                                |" << endl;
             cout << "| [2] Relatorio do plantao                           |" << endl;
@@ -22,10 +24,42 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
             cout << " > Escolha uma opcao: ";
 
             cin >> option;
+            if (cin.fail()) {
+                  cin.clear();
+                  option = -1;
+            }
+            cin.ignore(1000, '\n');
 
             switch (option) {
                   case 1: {
-                        currentTime += 10;
+                        int optionTime = 0;
+                        do {
+                              Util::clear();
+                              if (optionTime < 0) {
+                                    cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
+                                    cout << "    | # Erro: Adicione um intervalo maior que 0!|" << endl;
+                                    cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
+                              }
+                              
+                              cout << "================ AVANCAR TEMPO PLANTAO ===============" << endl;
+                              cout << " [Pressione 0 para sair]\n\n";
+                              cout << " > Avance o tempo (min): ";
+                              cin >> optionTime;
+
+                              // Caso o usuario tenha digitado letra
+                              if (cin.fail()) {
+                                    cin.clear();             // limpa o erro
+                                    cin.ignore(1000, '\n');  // joga fora o texto digitado
+                                    optionTime = -1;         // valor invalido, para o laco repetir
+                              }
+
+                        } while (optionTime < 0);
+
+                        // Cancela o avanço de tempo
+                        if (optionTime == 0) break;
+
+                        // Avança o tempo
+                        currentTime += optionTime;
 
                         // Esvazia a pilha de acoes ao avancar o relogio
                         while (!actions.isEmpty()) {
@@ -42,18 +76,20 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                               patient.setWaitTime(currentWait);
 
                               // Limites recomendados
-                              int maxIdealTime = 0;
-                              switch (patient.getPriority()) {
-                                    case 1: maxIdealTime = 0;   break;   // Emergencia
-                                    case 2: maxIdealTime = 10;  break;   // Muito Urgente
-                                    case 3: maxIdealTime = 60;  break;   // Urgente
-                                    case 4: maxIdealTime = 120; break;   // Pouco Urgente
-                                    case 5: maxIdealTime = 240; break;   // Nao Urgente
-                              }
-
-                              // Se excedeu o tempo ideal do Paciente e ainda nao e Emergencia, aumenta a gravidade
-                              if (currentWait > maxIdealTime && patient.getPriority() > 1) {
-                                    patient.setPriority(patient.getPriority() - 1);
+                              while (patient.getPriority() > 2) {
+                                    int maxIdealTime = 0;
+                                    switch (patient.getPriority()) {
+                                          case 2: maxIdealTime = 10;  break;
+                                          case 3: maxIdealTime = 60;  break;
+                                          case 4: maxIdealTime = 120; break;
+                                          case 5: maxIdealTime = 240; break;
+                                    }
+                                    // Se excedeu o tempo ideal do Paciente e ainda nao e Emergencia, aumenta a gravidade
+                                    if (currentWait > maxIdealTime) {
+                                          patient.setPriority(patient.getPriority() - 1);
+                                    } else {
+                                          break;
+                                    }
                               }
 
                               auxQueue.enqueue(patient);
@@ -66,16 +102,16 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                               priorityList.insert(p);
                         }
 
-                        cout << "\n # Relogio avancado em +10 minutos! (Tempo atual: " << currentTime << " min)" << endl;
+                        cout << "\n # Relogio avancado em +" << optionTime << " minutos! (Tempo atual: " << currentTime << " min)" << endl;
                         cout << " # Prioridades atualizadas e pilha de acoes limpo." << endl;
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
                   }
                   
                   case 2: {
                         if (historicPatients.isEmpty() && priorityList.isEmpty() && dropoutsList.isEmpty()) {
                               cout << " # Nenhum dado registrado no plantao!" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
 
@@ -143,7 +179,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                               avgTimesPrioritys[i] = (countPriority[i] > 0) ? (somPriority[i] / countPriority[i]) : 0.0;
                         }
 
-                        TerminalUtils::clear();
+                        Util::clear();
                         cout << "=-=-=-=-=-=-=-=-= RELATORIO GERAL =-=-=-=-=-=-=-=" << endl;
                         
                         cout << "\n # Total de Pacientes" << endl;
@@ -183,8 +219,9 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                               cout << " # Nenhum paciente atendido ate o momento." << endl;
                         }
                         cout << "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
+                        cout << "=================================================" << endl;
 
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
                   }
                   
@@ -192,7 +229,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
 
                   default:
                         cout << "\n################### OPCAO INVALIDA ###################";
-                        TerminalUtils::pause();
+                        Util::pause();
                   break;
             }
 

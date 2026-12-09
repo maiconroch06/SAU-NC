@@ -16,7 +16,7 @@ SRCS = main.cpp \
        view/serviceMenu.cpp \
        view/managePatientsMenu.cpp \
        view/onCallMenu.cpp \
-       utils/TerminalUtils.cpp \
+       utils/Util.cpp \
 
 # Gerar automaticamente a lista de arquivos .o
 OBJS = $(SRCS:.cpp=.o)

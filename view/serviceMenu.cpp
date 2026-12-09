@@ -3,11 +3,13 @@
 #include <string>
 #include <cctype>
 
+#include "utils/Util.hpp"
+
+#include "enum/ActionType.hpp"
 #include "model/Heap.hpp"
 #include "model/LinkedQueue.hpp"
 #include "model/LinkedStack.hpp"
 #include "model/Patient.hpp"
-#include "utils/TerminalUtils.hpp"
 
 using namespace std;
 
@@ -15,7 +17,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
       int option;
 
       do {
-            TerminalUtils::clear();
+            Util::clear();
             cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
             cout << "| [1] Registrar chegada                              |" << endl;
             cout << "| [2] Chamar proximo paciente                        |" << endl;
@@ -38,7 +40,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         string name, complaint;
                         int age = 1, priority = 5;
                         
-                        TerminalUtils::clear();
+                        Util::clear();
                         cout << "================== DADOS DO PACIENTE =================" << endl;
                         cout << " > Nome: ";
                         getline(cin, name);
@@ -101,7 +103,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               priorityQueue.insert(newPatient);
                               actions.push({ActionType::ARRIVAL, newPatient});
                               
-                              TerminalUtils::clear();
+                              Util::clear();
                               cout << "=========== Paciente Registrado com Sucesso ==========" << endl;
                               newPatient.show();
                               cout << "======================================================";
@@ -109,14 +111,14 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         } catch (const exception& e) {
                               cout << " # Erro: " << e.what() << endl;
                         }
-                        TerminalUtils::pause();
+                        Util::pause();
                         break;
                   }
                   
                   case 2: {
                         if (priorityQueue.isEmpty()) {
                               cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
                         
@@ -124,7 +126,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         
                         char choice;
                         do {
-                              TerminalUtils::clear();
+                              Util::clear();
                               cout << "================== Proximo Paciente ==================" << endl;
                               patient.show();
                               cout << "======================================================" << endl;
@@ -144,7 +146,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               historicPatients.enqueue(patient);
 
                               cout << "\n # Paciente chamado para atendimento!" << endl;
-                              TerminalUtils::pause();
+                              Util::pause();
                         }
                         break;
                   }
@@ -152,22 +154,22 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                   case 3:
                         if (priorityQueue.isEmpty()) {
                               cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
                         
-                        TerminalUtils::clear();
+                        Util::clear();
                         cout << "=================== PROXIMO PACIENTE ===================" << endl;
                         priorityQueue.peek().show();
-                        cout << "========================================================";
-                        TerminalUtils::pause();
+                        cout << "========================================================" << endl;
+                        Util::pause();
 
                   break;
 
                   case 4: {
                         if (priorityQueue.isEmpty()) {
                               cout << " # Nenhum atendimento foi realizado no momento." << endl;                              
-                              TerminalUtils::pause();
+                              Util::pause();
                               break;
                         }
 
@@ -175,7 +177,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         int quantityPatients = copy.size();
                         int i = 1;
 
-                        TerminalUtils::clear();
+                        Util::clear();
                         cout << "\n=================== FILA DE ESPERA ===================";
                         while (!copy.isEmpty()) {
                               Patient p = copy.removeTop();
@@ -186,7 +188,8 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                         }
                         cout << "\n - Tempo Atual e Plantao: " << currentTime << endl;
                         cout << " - Total de Pacientes na Fila: " << quantityPatients << endl;
-                        TerminalUtils::pause();
+                        cout << "======================================================" << endl;
+                        Util::pause();
                         break;
                   }
 
@@ -194,7 +197,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
                   default:
                         cout << "\n################### OPCAO INVALIDA ###################\n";
-                        TerminalUtils::pause();
+                        Util::pause();
                   break;
             }
 

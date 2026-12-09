@@ -1,7 +1,7 @@
-#ifndef TERMINAL_UTILS_HPP
-#define TERMINAL_UTILS_HPP
+#ifndef _UTIL_HPP_
+#define _UTIL_HPP_
 
-class TerminalUtils {
+class Util {
 public:
     // Apaga o conteudo do terminaç de acordo com o sistema operacional
     static void clear();
