@@ -2,8 +2,6 @@
 
 #include <stdexcept>
 
-// ======================= PRIVADOS =======================
-
 // Nó Pai
 int Heap::parent(int i) const {
     return (i - 1) / 2;
@@ -92,8 +90,6 @@ Patient Heap::removeAt(int i) {
     }
     return removed;
 }
-
-// ======================= PUBLICOS =======================
 
 Heap::Heap() {
     this->data.clear();
