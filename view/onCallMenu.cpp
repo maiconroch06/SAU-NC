@@ -2,7 +2,6 @@
 
 #include "utils/Util.hpp"
 
-#include "enum/ActionType.hpp"
 #include "model/Patient.hpp"
 #include "model/Heap.hpp"
 #include "model/DoublyLinkedList.hpp"
@@ -16,19 +15,15 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
 
       do {
             Util::clear();
-            cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
-            cout << "| [1] Avancar relogio                                |" << endl;
-            cout << "| [2] Relatorio do plantao                           |" << endl;
+            cout << "============= SISTEMA DE EMERGENCIA (NC) =============   --- Relogio (min) ---" << endl;
+            cout << "| [1] Avancar relogio                                |     " << currentTime  << endl;
+            cout << "| [2] Relatorio do plantao                           |   ---------------------" << endl;
             cout << "| [0] Voltar                                         |" << endl;
             cout << "==================== Menu Plantao ====================" << endl;
             cout << " > Escolha uma opcao: ";
 
             cin >> option;
-            if (cin.fail()) {
-                  cin.clear();
-                  option = -1;
-            }
-            cin.ignore(1000, '\n');
+            Util::clearBuffer(option, -1);
 
             switch (option) {
                   case 1: {
@@ -47,11 +42,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                               cin >> optionTime;
 
                               // Caso o usuario tenha digitado letra
-                              if (cin.fail()) {
-                                    cin.clear();             // limpa o erro
-                                    cin.ignore(1000, '\n');  // joga fora o texto digitado
-                                    optionTime = -1;         // valor invalido, para o laco repetir
-                              }
+                              Util::clearBuffer(optionTime, -1);
 
                         } while (optionTime < 0);
 

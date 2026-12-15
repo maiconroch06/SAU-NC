@@ -35,17 +35,17 @@ bool Heap::hasPrecedence(const Patient& a, const Patient& b) const {
 
 // Troca dois nos do vetor e atualiza o vetor position
 void Heap::swapNodes(int i, int j) {
-    Patient temp = data[i];
-    data[i] = data[j];
-    data[j] = temp;
+    Patient temp = heap[i];
+    heap[i] = heap[j];
+    heap[j] = temp;
 
-    position[data[i].getId()] = i;
-    position[data[j].getId()] = j;
+    position[heap[i].getId()] = i;
+    position[heap[j].getId()] = j;
 }
 
 // Sobe o no enquanto ele tiver precedencia sobre o pai
 void Heap::siftUp(int i) {
-    while (i > 0 && hasPrecedence(data[i], data[parent(i)])) {
+    while (i > 0 && hasPrecedence(heap[i], heap[parent(i)])) {
         swapNodes(i, parent(i));
         i = parent(i);
     }
@@ -60,10 +60,10 @@ void Heap::siftDown(int i) {
         int left = leftChild(i);
         int right = rightChild(i);
 
-        if (left < n && hasPrecedence(data[left], data[best])) {
+        if (left < n && hasPrecedence(heap[left], heap[best])) {
             best = left;
         }
-        if (right < n && hasPrecedence(data[right], data[best])) {
+        if (right < n && hasPrecedence(heap[right], heap[best])) {
             best = right;
         }
         if (best == i) {
@@ -80,8 +80,8 @@ Patient Heap::removeAt(int i) {
     int last = size() - 1;
 
     swapNodes(i, last);
-    Patient removed = data[last];
-    data.pop_back();
+    Patient removed = heap[last];
+    heap.pop_back();
     position[removed.getId()] = -1;   // o paciente nao esta mais no heap
 
     if (i < last) {                   // o elemento que veio do fim pode precisar
@@ -92,12 +92,12 @@ Patient Heap::removeAt(int i) {
 }
 
 Heap::Heap() {
-    this->data.clear();
+    this->heap.clear();
     this->position.clear();
 }
 
 Heap::~Heap() {
-    this->data.clear();
+    this->heap.clear();
     this->position.clear();
 }
 
@@ -112,7 +112,7 @@ void Heap::insert(const Patient& patient) {
         position.resize(id + 1, -1);  // garante espaco para o id
     }
 
-    data.push_back(patient);
+    heap.push_back(patient);
     position[id] = size() - 1;
     siftUp(size() - 1);
 }
@@ -130,7 +130,7 @@ const Patient& Heap::peek() const {
     if (isEmpty()) {
         throw runtime_error("Heap vazio");
     }
-    return data[0];
+    return heap[0];
 }
 
 // Verifica se o id esta no heap, usando o vetor position
@@ -144,7 +144,7 @@ const Patient& Heap::get(int id) const {
     if (!contains(id)) {
         throw runtime_error("Paciente nao esta no heap");
     }
-    return data[position[id]];
+    return heap[position[id]];
 }
 
 // Remove um paciente qualquer pelo id
@@ -162,8 +162,8 @@ void Heap::changePriority(int id, int newPriority) {
     }
 
     int i = position[id];             // posicao ja conhecida: sem busca linear
-    int oldPriority = data[i].getPriority();
-    data[i].setPriority(newPriority);
+    int oldPriority = heap[i].getPriority();
+    heap[i].setPriority(newPriority);
 
     if (newPriority < oldPriority) {
         siftUp(i);
@@ -174,9 +174,9 @@ void Heap::changePriority(int id, int newPriority) {
 }
 
 int Heap::size() const {
-    return data.size();
+    return heap.size();
 }
 
 bool Heap::isEmpty() const {
-    return data.empty();
+    return heap.empty();
 }

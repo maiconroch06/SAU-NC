@@ -71,7 +71,7 @@ int Patient::getWaitTime() const {
 
 // ID não pode ser alterado.
 
-void Patient::setName(string& name) {
+void Patient::setName(const string& name) {
     this->name = name;
  }
 
@@ -79,7 +79,7 @@ void Patient::setAge(int age) {
     this->age = age;
 }
 
-void Patient::setComplaint(string& complaint) {
+void Patient::setComplaint(const string& complaint) {
     this->complaint = complaint;
 }
 

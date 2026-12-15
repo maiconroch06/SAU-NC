@@ -37,9 +37,9 @@ class Patient {
         int getWaitTime() const;
 
         // =-=-=-=-= Metodos Setters =-=-=-=-=
-        void setName(string& name);
+        void setName(const string& name);
         void setAge(int age);
-        void setComplaint(string& complaint);
+        void setComplaint(const string& complaint);
         void setPriority(int priority);
         void setArrival(int arrival);
         void setWaitTime(int waitTime);

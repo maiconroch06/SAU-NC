@@ -1,7 +1,7 @@
 #include <iostream>
-#include <exception>
-#include <string>
 #include <cctype>
+#include <string>
+#include <exception>
 
 #include "utils/Util.hpp"
 
@@ -18,9 +18,9 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
 
       do {
             Util::clear();
-            cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
-            cout << "| [1] Registrar chegada                              |" << endl;
-            cout << "| [2] Chamar proximo paciente                        |" << endl;
+            cout << "============= SISTEMA DE EMERGENCIA (NC) =============   --- Relogio (min) ---"  << endl;
+            cout << "| [1] Registrar chegada                              |     " << currentTime  << endl;
+            cout << "| [2] Chamar proximo paciente                        |   ---------------------" << endl;
             cout << "| [3] Consultar proximo                              |" << endl;
             cout << "| [4] Listar fila de espera                          |" << endl;
             cout << "| [0] Voltar                                         |" << endl;
@@ -28,12 +28,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
             cout << " > Escolha uma opcao: ";
 
             cin >> option;
-
-            if (cin.fail()) {
-                  cin.clear();
-                  option = -1;
-            }
-            cin.ignore(1000, '\n');
+            Util::clearBuffer(option, -1);
 
             switch (option) {
                   case 1: {
@@ -56,15 +51,9 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               cin >> age;
 
                               // Caso o usuario tenha digitado letra
-                              if (cin.fail()) {
-                                    cin.clear();             // limpa o erro
-                                    cin.ignore(1000, '\n');  // joga fora o texto digitado
-                                    age = 0;                 // valor invalido, para o laco repetir
-                              }
+                              Util::clearBuffer(age, -1);
 
                         } while (age < 1 || age > 130);
-
-                        cin.ignore(1000, '\n'); // limpar o buffer do teclado (Enter que sobrou)
 
                         cout << " > Queixa: ";
                         getline(cin, complaint);
@@ -86,11 +75,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               cin >> priority;
                               
                               // Caso o usuario tenha digitado letra
-                              if (cin.fail()) {
-                                    cin.clear();             // limpa o erro
-                                    cin.ignore(1000, '\n');  // joga fora o texto digitado
-                                    priority = -1;           // valor invalido, para o laco repetir
-                              }
+                              Util::clearBuffer(priority, -1);
                               
                               if (priority == 0) break;
 
@@ -134,7 +119,7 @@ void serviceMenu(Heap& priorityQueue, LinkedStack& actions, LinkedQueue& histori
                               cout << "\n > Deseja prosseguir com esta operacao? (S/n): ";
                               cin >> choice;
                               
-                              cin.ignore(1000, '\n');
+                              Util::clearBuffer(choice);
                               choice = toupper(choice);
 
                         } while (choice != 'S' && choice != 'N');

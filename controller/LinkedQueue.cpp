@@ -70,9 +70,11 @@ NodeQueue* LinkedQueue::getHead() const {
 void LinkedQueue::showPatients() const {
     NodeQueue* current = head;
 
+    int i = 1;
     while (current != nullptr) {
-        cout << "    Senha: " << current->patient.getId() << endl;
-        cout << "      Paciente: " << current->patient.getName() << endl;
+        cout << " # " << i++ << endl;
+        cout << "  - Senha: " << current->patient.getId() << endl;
+        cout << "  - Paciente: " << current->patient.getName() << endl;
         if (current->next != nullptr) cout << "------------------------------------------------" << endl;
         current = current->next;
     }

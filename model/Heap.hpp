@@ -10,8 +10,8 @@ using namespace std;
 // Funcao: Definir a ordem de atendimento de acordo com a prioridade do paciente.
 class Heap {
     private:
-        vector<Patient> data;   // armazenamento do heap
-        vector<int> position;   // position[id] = indice do paciente em "data" (-1 se nao esta no heap)
+        vector<Patient> heap;   // armazenamento do heap
+        vector<int> position;   // position[id] = indice do paciente em "heap" (-1 se nao esta no heap)
 
         // Indices de pai e filhos
         int parent(int i) const;

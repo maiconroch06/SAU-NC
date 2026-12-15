@@ -3,7 +3,6 @@
 #include "utils/Util.hpp"
 #include "utils/Data.hpp"
 
-#include "enum/ActionType.hpp"
 #include "model/Patient.hpp"
 #include "model/Heap.hpp"
 #include "model/LinkedQueue.hpp"
@@ -31,9 +30,9 @@ void mainMenu() {
 
       do {
             Util::clear();
-            cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
-            cout << "| [1] Atendimento                                    |" << endl;
-            cout << "| [2] Gerenciar Pacientes                            |" << endl;
+            cout << "============= SISTEMA DE EMERGENCIA (NC) =============   --- Relogio (min) ---" << endl;
+            cout << "| [1] Atendimento                                    |     " << currentTime << endl;
+            cout << "| [2] Gerenciar Pacientes                            |   ---------------------" << endl;
             cout << "| [3] Plantao                                        |" << endl;
             cout << "| [0] Sair                                           |" << endl;
             cout << "=================== Menu Principal ===================" << endl;

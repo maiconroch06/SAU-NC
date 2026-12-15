@@ -15,21 +15,16 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
       do {
             Util::clear();
-            cout << "============= SISTEMA DE EMERGENCIA (NC) =============" << endl;
-            cout << "| [1] Reclassificar paciente                         |" << endl;
-            cout << "| [2] Registrar desistencia                          |" << endl;
+            cout << "============= SISTEMA DE EMERGENCIA (NC) =============   --- Relogio (min) ---"  << endl;
+            cout << "| [1] Reclassificar paciente                         |     " << currentTime << endl;
+            cout << "| [2] Registrar desistencia                          |   ---------------------" << endl;
             cout << "| [3] Desfazer ultima acao                           |" << endl;
             cout << "| [0] Voltar                                         |" << endl;
             cout << "============== Menu Gerenciar Pacientes ==============" << endl;
             cout << " > Escolha uma opcao: ";
 
             cin >> option;
-
-            if (cin.fail()) {
-                  cin.clear();
-                  cin.ignore(1000, '\n');
-                  option = -1;
-            }
+            Util::clearBuffer(option, -1);
 
             switch (option) {
                   case 1: {
@@ -55,11 +50,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << " - Informe uma senha: ";
                               cin >> id;
 
-                              if (cin.fail()) {
-                                    cin.clear();
-                                    cin.ignore(1000, '\n');
-                                    id = -1;
-                              }
+                              Util::clearBuffer(id, -1);
                               
                               if (id == 0) break;
 
@@ -92,11 +83,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << " - Prioridade: ";
                               cin >> newPriority;
 
-                              if (cin.fail()) {
-                                    cin.clear();
-                                    cin.ignore(1000, '\n');
-                                    newPriority = -1;
-                              }
+                              Util::clearBuffer(newPriority, -1);
                               
                               if (newPriority == 0) break;
 
@@ -146,11 +133,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               cout << " - Informe uma senha: ";
                               cin >> id;
 
-                              if (cin.fail()) {
-                                    cin.clear();
-                                    cin.ignore(1000, '\n');
-                                    id = -1;
-                              }
+                              Util::clearBuffer(id, -1);
 
                               if (id == 0) break;
 
@@ -170,6 +153,8 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                               
                               cout << "\n Deseja realizar essa operacao? (S/n): ";
                               cin >> choice;
+
+                              Util::clearBuffer(choice);
                               choice = toupper(choice);
 
                         } while (choice != 'S' && choice != 'N');
@@ -216,7 +201,8 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                               cout << "\n > Deseja realizar essa operacao? (S/n): ";
                               cin >> choice;
-                              cin.ignore(1000, '\n');
+
+                              Util::clearBuffer(choice);
                               choice = toupper(choice);
 
                         } while (choice != 'S' && choice != 'N');
