@@ -8,13 +8,14 @@ using namespace std;
 
 class Patient {
     private:
-        int id;             // Número sequencial único gerado pelo sistema (senha de atendimento) 
+        int id;             // Número sequencial único gerado pelo sistema (senha de atendimento)
         string name;        // Nome do paciente
-        int age;            // Idade em anos 
-        string complaint;   // Queixa             Descrição curta da queixa principal
-        int priority;       // Prioridade         Inteiro de 1 (vermelho) a 5 (azul)
-        int arrival;        // Tempo de chegada   Definido no momento da chegada o valor de currentTime 
-        int waitTime;       // Tempo de espera    Instante de chegada, em minutos simulados desde o início do plantão
+        int age;            // Idade em anos
+        string complaint;   // Queixa                           Descrição curta da queixa principal
+        int priority;       // Prioridade                       Inteiro de 1 (vermelho) a 5 (azul)
+        int arrival;        // Tempo de chegada                 Definido no momento da chegada o valor de currentTime
+        int waitPriority;   // Tempo de espera de prioridade    Instante onde a prioridade foi alterada em minutos
+        int waitTime;       // Tempo de espera total            Instante de chegada, simulado desde o início do plantão independe da mudança de prioridade, também em minutos
 
     public:
         inline static int globalCounter = 0; // Contador global do id
@@ -34,6 +35,7 @@ class Patient {
         string getComplaint() const;
         int getPriority() const;
         int getArrival() const;
+        int getWaitPriority() const;
         int getWaitTime() const;
 
         // =-=-=-=-= Metodos Setters =-=-=-=-=
@@ -42,8 +44,8 @@ class Patient {
         void setComplaint(const string& complaint);
         void setPriority(int priority);
         void setArrival(int arrival);
-        void setWaitTime(int waitTime);
-
+        void setWaitPriority(int currentTPriority);
+        void setWaitTime(int currentTime);
 };
 
 #endif

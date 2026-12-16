@@ -234,7 +234,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                                     case ActionType::DROPOUT:
                                           Patient dropoutPatient = dropoutsList.removeById(id);
-                                          dropoutPatient.setWaitTime(currentTime - dropoutPatient.getArrival());
+                                          dropoutPatient.setWaitTime(currentTime);
                                           priorityQueue.insert(lastAction.patient);
                                           cout << "\n - Desistencia do paciente #" << id << " desfeita! Ele voltou para a fila." << endl;
                                           break;

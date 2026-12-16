@@ -11,6 +11,8 @@ Patient::Patient() {
     this->complaint = "";
     this->priority = 0;
     this->arrival = 0;
+    this->waitPriority = 0;
+    this->waitTime = 0;
 }
 
 Patient::Patient(const string& name, const int age, const string& complaint, const int priority, const int currentTime) {
@@ -22,17 +24,20 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
     this->complaint = complaint;
     this->priority = priority;
     this->arrival = currentTime;
+    this->waitPriority = 0;
     this->waitTime = 0;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
 
+// Dados Completos
 void Patient::show() const {
     cout << "  - Senha: "           << getId()       << "         - Paciente: "    << getName()                  << endl;
     cout << "  - Idade: "           << getAge()      << "         - Queixa: "      << getComplaint()             << endl;
     cout << "  - Prioridade: "      << getPriority() << "     - Tempo de Espera: " << getWaitTime() << endl;
 }
 
+// Dados Resumidos -> Exibe na hora de confirmação de desistencia 
 void Patient::showSummary() const {
     cout << "  - Senha: " << getId() << "  - Paciente: " << getName() << "  - Prioridade: " << getPriority() << endl;
 }
@@ -63,6 +68,10 @@ int Patient::getArrival() const {
     return this->arrival;
 }
 
+int Patient::getWaitPriority() const {
+    return this->waitPriority;
+}
+
 int Patient::getWaitTime() const {
     return this->waitTime;
 }
@@ -91,6 +100,10 @@ void Patient::setArrival(int arrival) {
     this->arrival = arrival;
 }
 
-void Patient::setWaitTime(int waitTime) {
-    this->waitTime = waitTime;
+void Patient::setWaitPriority(int currentPriority) {
+    this->waitTime = currentPriority - arrival;
+}
+
+void Patient::setWaitTime(int currentTime) {
+    this->waitTime = currentTime - arrival;
 }
