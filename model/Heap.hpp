@@ -35,7 +35,6 @@ class Heap {
         bool contains(int id) const;
         const Patient& get(int id) const;
         Patient removeById(int id);
-        void changePriority(int id, int newPriority);
         int size() const;
         bool isEmpty() const;
     };

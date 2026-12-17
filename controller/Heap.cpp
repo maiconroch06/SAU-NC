@@ -155,24 +155,6 @@ Patient Heap::removeById(int id) {
     return removeAt(position[id]);
 }
 
-// Troca a prioridade e reorganiza: mais grave sobe, menos grave desce
-void Heap::changePriority(int id, int newPriority) {
-    if (!contains(id)) {
-        throw runtime_error("Paciente nao esta no heap");
-    }
-
-    int i = position[id];             // posicao ja conhecida: sem busca linear
-    int oldPriority = heap[i].getPriority();
-    heap[i].setPriority(newPriority);
-
-    if (newPriority < oldPriority) {
-        siftUp(i);
-
-    } else if (newPriority > oldPriority) {
-        siftDown(i);
-    }
-}
-
 int Heap::size() const {
     return heap.size();
 }

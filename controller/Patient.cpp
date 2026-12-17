@@ -11,8 +11,9 @@ Patient::Patient() {
     this->complaint = "";
     this->priority = 0;
     this->arrival = 0;
-    this->waitPriority = 0;
-    this->waitTime = 0;
+    this->priorityChange = 0;
+    this->waitTimePriority = 0;
+    this->waitTimeTotal = 0;
 }
 
 Patient::Patient(const string& name, const int age, const string& complaint, const int priority, const int currentTime) {
@@ -24,8 +25,9 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
     this->complaint = complaint;
     this->priority = priority;
     this->arrival = currentTime;
-    this->waitPriority = 0;
-    this->waitTime = 0;
+    this->priorityChange = currentTime;
+    this->waitTimePriority = 0;
+    this->waitTimeTotal = 0;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= OUTROS METODOS =-=-=-=-=-=-=-=-=-=-=-= */
@@ -34,12 +36,21 @@ Patient::Patient(const string& name, const int age, const string& complaint, con
 void Patient::show() const {
     cout << "  - Senha: "           << getId()       << "         - Paciente: "    << getName()                  << endl;
     cout << "  - Idade: "           << getAge()      << "         - Queixa: "      << getComplaint()             << endl;
-    cout << "  - Prioridade: "      << getPriority() << "     - Tempo de Espera: " << getWaitTime() << endl;
+    cout << "  - Prioridade: "      << getPriority() << "     - Tempo de Espera: " << getWaitTimePriority() << endl;
+    cout << "  - Tempo de Espera Total: " << getWaitTimeTotal() << endl;
 }
 
 // Dados Resumidos -> Exibe na hora de confirmação de desistencia 
 void Patient::showSummary() const {
     cout << "  - Senha: " << getId() << "  - Paciente: " << getName() << "  - Prioridade: " << getPriority() << endl;
+}
+
+//
+void Patient::reclassify(int newPriority, int currentTime) {
+    this->priority = newPriority;       // Atualiza a prioridade
+    this->waitTimePriority = 0;         // Reseta o tempo de espera da prioridade
+    this->priorityChange = currentTime; // Atualiza o tempo que foi feita a reclacificação. 
+    setWaitTimeTotal(currentTime);      // Define ou atualiza o tempo total de espera
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS GETTERS =-=-=-=-=-=-=-=-=-=-=-= */
@@ -68,12 +79,16 @@ int Patient::getArrival() const {
     return this->arrival;
 }
 
-int Patient::getWaitPriority() const {
-    return this->waitPriority;
+int Patient::getPriorityChange() const {
+    return this->priorityChange;
 }
 
-int Patient::getWaitTime() const {
-    return this->waitTime;
+int Patient::getWaitTimePriority() const {
+    return this->waitTimePriority;
+}
+
+int Patient::getWaitTimeTotal() const {
+    return this->waitTimeTotal;
 }
 
 /* =-=-=-=-=-=-=-=-=-=-=-= METODOS SETTERS =-=-=-=-=-=-=-=-=-=-=-= */
@@ -100,10 +115,14 @@ void Patient::setArrival(int arrival) {
     this->arrival = arrival;
 }
 
-void Patient::setWaitPriority(int currentPriority) {
-    this->waitTime = currentPriority - arrival;
+void Patient::setPriorityChange(int priorityChange) {
+    this->priorityChange = priorityChange;
 }
 
-void Patient::setWaitTime(int currentTime) {
-    this->waitTime = currentTime - arrival;
+void Patient::setWaitTimePriority(int currentTime) {
+    this->waitTimePriority = currentTime - priorityChange;
+}
+
+void Patient::setWaitTimeTotal(int currentTime) {
+    this->waitTimeTotal = currentTime - arrival;
 }

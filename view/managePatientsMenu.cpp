@@ -45,6 +45,7 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                                     cout << "    | # Erro: Paciente nao encontrado!          |" << endl;
                                     cout << "    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=" << endl;
                               }
+                              
                               cout << "=============== RECLASSIFICAR PACIENTE ===============" << endl;
                               cout << " [Pressione 0 para sair]\n\n";
                               cout << " - Informe uma senha: ";
@@ -92,17 +93,33 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         if (newPriority == 0) break;
 
                         try {
+                              // 
+                              oldPatient.setWaitTimePriority(currentTime);
+                              oldPatient.setWaitTimeTotal(currentTime);
+
+                              // Prepara objeto para realizar alterções
+                              Patient updatePatient = oldPatient;
+
+                              // Atualiza no objeto pos mudança de prioridade
+                              updatePatient.reclassify(newPriority, currentTime);
+
+                              // Remove da fila e adiciona novamente a fila
+                              priorityQueue.removeById(id);
+                              priorityQueue.insert(updatePatient);
+                              
+                              // Adiciona alteração na pilha de ações
                               actions.push({ActionType::RECLASSIFY, oldPatient});
-                              priorityQueue.changePriority(id, newPriority);
                               
                               Util::clear();
                               cout << "========= Paciente Reclassificado com Sucesso =========" << endl;
-                              cout << " > Senha: " << oldPatient.getId() << endl;
-                              cout << " > Paciente: " << oldPatient.getName() << endl;
+                              cout << " > Senha: " << updatePatient.getId() << endl;
+                              cout << " > Paciente: " << updatePatient.getName() << endl;
                               cout << " > Nova Prioridade: " << newPriority << endl;
                               cout << " # ANTIGA PRIORIDADE: " << oldPatient.getPriority() << endl;
-                              cout << "=======================================================" << endl;
-
+                              cout << " # TEMPO DE ESPERA ANTERIOR: " << oldPatient.getWaitTimePriority() << " (min)" << endl;
+                              cout << " # TEMPO DE ESPERA TOTAL: " << updatePatient.getWaitTimeTotal() << " (min)" << endl;
+                              cout << "=======================================================" << endl << endl;
+                              
                         } catch (const exception& e) {
                               cout << " Erro ao reclassificar: " << e.what() << endl;
                         }
@@ -144,6 +161,9 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                         if (id == 0) break;
 
                         Patient dropoutPatient = priorityQueue.get(id);
+                        dropoutPatient.setWaitTimePriority(currentTime);
+                        dropoutPatient.setWaitTimeTotal(currentTime);
+
                         char choice;
                         do {
                               Util::clear();
@@ -224,7 +244,8 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
 
                                     case ActionType::RECLASSIFY:
                                           if (priorityQueue.contains(id)) {
-                                                priorityQueue.changePriority(id, lastAction.patient.getPriority());
+                                                priorityQueue.removeById(id);
+                                                priorityQueue.insert(lastAction.patient);
                                                 cout << "\n - Reclassificacao do paciente #" << id << " desfeita (prioridade voltou para "
                                                       << lastAction.patient.getPriority() << ")." << endl;
                                           } else {
@@ -232,12 +253,17 @@ void managePatientsMenu(Heap& priorityQueue, LinkedStack& actions, DoublyLinkedL
                                           }
                                           break;
 
-                                    case ActionType::DROPOUT:
+                                    case ActionType::DROPOUT: {
                                           Patient dropoutPatient = dropoutsList.removeById(id);
-                                          dropoutPatient.setWaitTime(currentTime);
-                                          priorityQueue.insert(lastAction.patient);
+                                          
+                                          // considera o tempo atual do relogio
+                                          dropoutPatient.setWaitTimeTotal(currentTime);
+                                          dropoutPatient.setWaitTimePriority(currentTime);
+
+                                          priorityQueue.insert(dropoutPatient);
                                           cout << "\n - Desistencia do paciente #" << id << " desfeita! Ele voltou para a fila." << endl;
                                           break;
+                                    }
                               }
                         } catch (const exception& e) {
                               cout << "\n # Erro ao desfazer: " << e.what() << endl;

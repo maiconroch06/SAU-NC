@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 
 #include "utils/Util.hpp"
 
@@ -62,22 +63,20 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                         while (!priorityList.isEmpty()) {
                               Patient patient = priorityList.removeTop();
 
-                              // Atualiza o tempo de espera atual do paciente
-                              int currentWait = currentTime - patient.getArrival();
-                              patient.setWaitTime(currentWait);
+                              // Atualiza os tempos usando currentTime
+                              patient.setWaitTimeTotal(currentTime);
+                              patient.setWaitTimePriority(currentTime);
 
-                              // Limites recomendados
+                              // Limites recomendados (sobe 1 nivel por vez conforme o tempo na prioridade atual)
                               while (patient.getPriority() > 2) {
                                     int maxIdealTime = 0;
                                     switch (patient.getPriority()) {
-                                          case 2: maxIdealTime = 10;  break;
                                           case 3: maxIdealTime = 60;  break;
                                           case 4: maxIdealTime = 120; break;
                                           case 5: maxIdealTime = 240; break;
                                     }
-                                    // Se excedeu o tempo ideal do Paciente e ainda nao e Emergencia, aumenta a gravidade
-                                    if (currentWait > maxIdealTime) {
-                                          patient.setPriority(patient.getPriority() - 1);
+                                    if (patient.getWaitTimePriority() > maxIdealTime) {
+                                          patient.reclassify(patient.getPriority() - 1, currentTime);
                                     } else {
                                           break;
                                     }
@@ -87,7 +86,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                         }
 
                         // Reinsere todos os pacientes na Heap (reorganizando automaticamente)
-                        while (!auxQueue.isEmpty()) {
+                        while (!auxQueue.isEmpty() && auxQueue.getHead() != nullptr) {
                               Patient p = auxQueue.getHead()->patient;
                               auxQueue.dequeue();
                               priorityList.insert(p);
@@ -131,7 +130,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
 
                         while (nodeQueue != nullptr) {
                               Patient patient = nodeQueue->patient;
-                              int waitTime = patient.getWaitTime();
+                              int waitTime = patient.getWaitTimeTotal();
 
                               // Verifica maior tempo de espera
                               if (waitTime > maxWaitTime) {
@@ -154,7 +153,6 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                                     quantityServicesOutsideTime++;
                               }
 
-                              // 
                               int priority = patient.getPriority() - 1;
                               if (priority >= 0 && priority <= 4) {
                                     somPriority[priority] += waitTime;
@@ -181,6 +179,7 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
                         
                         cout << "\n-------------------------------------------------" << endl;
                         
+                        cout << fixed << setprecision(2);
                         cout << "\n # Tempo Medio de Espera" << endl;
                         cout << "   > [1] - Emergencia: "    << avgTimesPrioritys[0] << " min" << endl;
                         cout << "   > [2] - Muito Urgente: " << avgTimesPrioritys[1] << " min" << endl;
@@ -225,12 +224,4 @@ void onCallMenu(Heap& priorityList, LinkedStack& actions, LinkedQueue& historicP
             }
 
       } while (option != 0);
-      
 }
-
-/*
-3 - Plantão
-    1 - Avançar relógio
-    2 - Relatório do plantão
-    0 - Voltar
-*/

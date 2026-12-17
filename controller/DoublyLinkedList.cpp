@@ -86,12 +86,18 @@ Patient DoublyLinkedList::removeTop() {
 
     // Acesso o nó do topo
     NodeList* current = head;
+    
     // Altero o topo para o proximo
     head = head->next;
     
-    // Aceso o objeto do nó
+    // Acesso o objeto do nó
+    if (head != nullptr) {
+        head->previous = nullptr;
+    } else {
+        tail = nullptr;
+    }
+
     Patient removed = current->data;
-    
     quantity--;
     delete current;
     return removed;
